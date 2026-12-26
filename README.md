@@ -1,59 +1,79 @@
-# Data Warehouse Dengue Brasil (`dw_dengue`)
+# DW Arboviroses Brasil
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25534859.svg)](https://doi.org/10.5281/zenodo.25534859)
-[![Tableau Public](https://img.shields.io/badge/Tableau%20Public-Observat%C3%B3rio%20da%20Dengue-E97627)](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24680131.svg)](https://doi.org/10.5281/zenodo.24680131)
 [![Dados: CC BY 4.0](https://img.shields.io/badge/Dados-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Código: MIT](https://img.shields.io/badge/C%C3%B3digo-MIT-blue.svg)](LICENSE)
 
-> **Versão desta documentação:** 1.0.1  
-> **Escopo:** dengue, 2010–2025  
-> **Status:** versão 1 encerrada  
-> **DOI do conjunto de dados:** https://doi.org/10.5281/zenodo.25534859
+> **Versão:** 2.0.0
+> **Escopo:** dengue, chikungunya e zika · 5.571 municípios · 2010–2025
+> **Modelo:** constelação de fatos em PostgreSQL — 6 dimensões conformadas, 8 tabelas fato, 6 *data marts* materializados
+> **DOI conceitual:** https://doi.org/10.5281/zenodo.24680131 (todas as versões)
 >
-> Esta versão corresponde ao modelo original centrado em dengue. A versão 2.0.0, em desenvolvimento, ampliará o escopo para dengue, zika e chikungunya e terá um esquema incompatível com o modelo descrito neste README.
+> A v2.0.0 sucede o **DW Dengue Brasil** (v1.0.1, somente dengue, DOI [10.5281/zenodo.25534859](https://doi.org/10.5281/zenodo.25534859)) com esquema incompatível: três arboviroses, novas dimensões de raça/cor e gestação, óbitos do SIM, internações do SIH, capacidade da rede assistencial, população por perfil e contexto censitário próprio.
 
-Pipeline **ETL ponta a ponta** e modelagem multidimensional (**constelação de fatos**) em **PostgreSQL**, integrando notificações e óbitos de dengue, variáveis meteorológicas semanais e indicadores socioeconômicos, estruturais e de saneamento dos **5.571 municípios brasileiros (2010–2025)**.
+Pipeline **ETL ponta a ponta, modular e idempotente** que integra notificações (SINAN), mortalidade (SIM), internações e fluxo hospitalar (SIH/SUS), capacidade assistencial (CNES + e-Gestor APS), clima semanal (ERA5-Land via `brclim`), demografia por idade e sexo (IBGE/DATASUS), indicadores municipais anuais e contexto censitário, em um Data Warehouse multidimensional pronto para consultas analíticas (OLAP), painéis e aprendizado de máquina.
+
+A definição completa de tabelas, atributos, unidades, grãos e regras de interpretação está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md).
 
 ---
 
 ## 1. Arquitetura e modelagem dimensional
 
-O banco de dados (`sql/schema.sql`) foi projetado para consultas analíticas (**OLAP**), com índices nas chaves estrangeiras e nos atributos de filtro frequente (`uf`, `regional` e `ano`), além de *views* pré-agregadas que evitam a duplicação de métricas entre tabelas fato de granularidades distintas.
-
-A definição detalhada das tabelas, atributos, tipos e regras de negócio está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md).
-
 ### Dimensões conformadas
 
-| Tabela | Grão / descrição | Volume |
-| --- | --- | ---: |
-| `d_localidade` | Municípios oficiais do IBGE (código de 7 dígitos), enriquecidos com a região de saúde do SUS | 5.571 |
-| `d_tempo` | Calendário epidemiológico com ano, mês, semana epidemiológica (1–53) e estação do ano, de 2010 a 2025 | — |
-| `d_perfil` | Combinações válidas de sexo (`M`, `F`, `I`), faixa etária (19 faixas ordenadas) e situação gestacional (`S`, `N`, `A`, `I`) | 153 |
+| Tabela | Grão / descrição | Linhas |
+| :--- | :--- | ---: |
+| `d_localidade` | Municípios do IBGE (7 dígitos) com região, região/macrorregião de saúde do SUS e centroides | 5.571 |
+| `d_tempo` | Semanas epidemiológicas SINAN/CDC (domingo a sábado), 2010–2025 | 835 |
+| `d_doenca` | Dengue (`A90`), chikungunya (`A92.0`), zika (`A92.8`) | 3 |
+| `d_perfil` | Sexo (`M`/`F`/`I`) × 19 faixas etárias ordenadas | 57 |
+| `d_raca_cor` | Branca, Preta, Amarela, Parda, Indígena, Ignorado | 6 |
+| `d_gestacao` | Condição gestacional × trimestre (7 combinações válidas) | 7 |
 
 ### Tabelas fato
 
-| Tabela | Grão | Principais métricas | Período nominal |
-| --- | --- | --- | --- |
-| `f_notificacao_dengue` | Município × semana epidemiológica × perfil | `qtd_notificacoes`, `obito` | 2010–2025 |
-| `f_clima` | Município × semana epidemiológica | `precipitacao_mm`, `temperatura_media`, `temperatura_maxima`, `temperatura_minima`, `umidade_relativa` | 2010–2025 |
-| `f_indicadores_municipais` | Município × ano | `populacao`, `pib_per_capita`, `idhm`, `indice_gini`, `mortalidade_infantil`, `acs`, `ubs`, `despesas`, `abast_agua`, `esgoto`, `populacao_urbana` | 2010–2025 |
+| Tabela | Grão | Principais medidas | Linhas |
+| :--- | :--- | :--- | ---: |
+| `f_notificacao_arbovirose` | Semana × residência × doença × perfil × raça/cor × gestação | Notificações, casos prováveis, confirmados, graves, óbitos da notificação | 13.909.889 |
+| `f_obito_arbovirose` | Semana × residência × ocorrência × doença × perfil × raça/cor | Óbitos SIM por causa básica, óbitos em gestação/puerpério | 17.350 |
+| `f_internacao_arbovirose` | Semana × residência × ocorrência × doença × perfil × raça/cor | Internações (AIH), óbitos hospitalares, dias de permanência/UTI, valor SUS | 289.848 |
+| `f_capacidade_rede` | Ano × mês × município de ocorrência | Leitos SUS, leitos UTI, estabelecimentos, equipes APS | 1.069.206 |
+| `f_clima` | Semana × município | Temperaturas média/mínima/máxima, precipitação, umidade relativa | 4.645.105 |
+| `f_populacao` | Ano × município × perfil | População residente por sexo e faixa etária | 2.851.872 |
+| `f_indicadores_municipais` | Ano × município | População, PIB per capita, saneamento, APS/ACS/UBS, despesa em saúde, mortalidade infantil | 89.121 |
+| `f_contexto_censitario` | Ano de referência × município | IDHM, Gini, renda per capita, vulneráveis à pobreza (2010) | 5.564 |
 
-> **Disponibilidade dos indicadores:** 2010–2025 é o período nominal de `f_indicadores_municipais`. A disponibilidade efetiva varia por indicador, conforme a periodicidade e o calendário de publicação de cada fonte. Valores ainda não publicados ou não consolidados oficialmente são mantidos como `NULL`, sem imputação artificial.
+### Data marts materializados
 
-### Views analíticas
+Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refresh_all_marts();`:
 
-- **`vw_dengue_anual_municipio`:** cruza notificações e óbitos pré-agregados por ano com os 11 campos de `f_indicadores_municipais` — população e 10 indicadores municipais — e calcula a taxa de incidência por 100 mil habitantes (`taxa_incidencia_100k`).
-- **`vw_dengue_semanal_clima`:** cruza notificações e óbitos agregados por semana epidemiológica com as variáveis meteorológicas de `f_clima`, preservando semanas com zero casos.
+| Mart | Uso principal | Linhas |
+| :--- | :--- | ---: |
+| `dm_panorama_anual_municipio` | Panorama anual por município e doença, com indicadores | 267.363 |
+| `dm_perfil_demografico_anual` | Incidência por idade/sexo e pirâmides etárias | 8.555.616 |
+| `dm_equidade_raca_gestacao` | Distribuição por raça/cor e gestação | 67.437 |
+| `dm_semanal_clima_arbovirose` | Série semanal com clima, incluindo semanas de zero casos | 13.935.315 |
+| `dm_fluxo_hospitalar_mensal` | Fluxo residência–ocorrência das internações | 121.409 |
+| `dm_capacidade_assistencial` | Capacidade instalada mensal da rede | 1.069.206 |
+
+### Decisões de modelagem que importam para quem usa
+
+- **Dois sistemas de mortalidade, separados e nunca somados:** óbito da notificação (SINAN) e óbito por causa básica (SIM) vivem em fatos distintas, porque medem coisas diferentes e o SIM não tem trimestre gestacional comparável.
+- **Residência × ocorrência** em óbitos e internações permite analisar fluxo hospitalar e deslocamento assistencial.
+- **Coberturas em percentual; densidades por mil habitantes.** APS, água, esgoto, coleta de resíduos e população urbana são proporções (%); ACS e UBS são contagens normalizadas (por 1.000 hab.).
+- **Capacidade é estoque mensal semiaditivo:** some municípios no mesmo mês, nunca some meses. Zero significa ausência registrada do recurso na competência.
+- **`NULL` é indisponibilidade da fonte**, sem imputação — exceto a população interpolada de 2023 e a normalização de zeros da capacidade, ambas documentadas no dicionário.
+- **Proveniência fica na documentação**, não em dimensões do DW publicado, para manter o modelo legível para pesquisadores e gestores.
 
 ---
 
 ## 2. Tecnologias utilizadas
 
-- **Banco de dados:** PostgreSQL, com DDL, índices OLAP, *views* analíticas e carga em lote via `COPY` e `ON CONFLICT DO UPDATE` / `TRUNCATE` transacional.
-- **Linguagem e ETL:** Python 3.13 e Jupyter Notebook (`etl_dw_dengue.ipynb`).
-- **Processamento de dados:** `pandas`, `numpy`, `duckdb` — para agregação semanal em baixo consumo de memória sobre arquivos Parquet — e `openpyxl`.
-- **Integração e coleta:** `SQLAlchemy`, `psycopg2-binary`, `python-dotenv`, `requests` e `beautifulsoup4`, para automação de formulários TabNet/DATASUS, downloads resumíveis via HTTP `Range` e acesso a APIs REST/OData.
-- **Visualização e BI:** Tableau Public, com painel interativo multipáginas conectado à constelação de fatos.
+- **Banco de dados:** PostgreSQL — DDL em `sql/schema.sql`, índices OLAP, *materialized views* e carga em lote via `COPY` e `ON CONFLICT DO UPDATE`.
+- **Linguagem e ETL:** Python 3.13 e Jupyter Notebook (`etl_dw_arboviroses.ipynb`), em 11 seções modulares com auditoria final.
+- **Processamento:** `pandas`, `numpy`, `duckdb` (agregação climática semanal sobre Parquet) e `pyreaddbc`/`dbfread` (arquivos DBC do DATASUS).
+- **Integração e coleta:** `SQLAlchemy`, `psycopg2-binary`, `python-dotenv`, `requests` e `beautifulsoup4` — APIs REST/OData, automação de formulários TabNet, FTP do DATASUS e downloads resumíveis.
+- **Visualização:** Tableau Public (painel da v1: Observatório da Dengue; publicação da v2 em preparação).
 
 ---
 
@@ -61,20 +81,19 @@ A definição detalhada das tabelas, atributos, tipos e regras de negócio está
 
 ```text
 Data-Warehouse-Dengue-Brasil/
-├── docs/
-│   └── preview_observatorio.png  # Prévia visual do painel no Tableau Public
 ├── sql/
-│   └── schema.sql                # DDL: dimensões, fatos, índices OLAP e views
-├── DICIONARIO_DE_DADOS.md        # Definição das tabelas, atributos e regras
-├── etl_dw_dengue.ipynb           # Pipeline ETL unificado e documentado
-├── requirements.txt              # Dependências Python do projeto
-├── .env.example                  # Modelo de configuração da conexão
-├── .gitignore                    # Bloqueia .env e pastas de dados brutos pesados
-├── LICENSE                       # Licença MIT do código
-└── README.md                     # Documentação do projeto
+│   └── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
+├── docs/                           # Documentação complementar e prévias
+├── DICIONARIO_DE_DADOS.md          # Tabelas, atributos, unidades e interpretação
+├── etl_dw_arboviroses.ipynb        # Pipeline ETL completo e auditado
+├── requirements.txt                # Dependências Python com versões fixadas
+├── .env.example                    # Modelo de configuração da conexão
+├── .gitignore                      # Bloqueia .env e dados brutos pesados
+├── LICENSE                         # Licença MIT do código
+└── README.md                       # Este arquivo
 ```
 
-> **Nota sobre dados brutos:** as pastas `dados_dengue/`, `dados_era5/` e `dados_indicadores/` não são versionadas no Git devido ao alto volume de dados. O `.gitignore` evita que esses arquivos e o `.env`, com credenciais locais, sejam enviados ao repositório. Os dados consolidados podem ser baixados pelo [Zenodo](https://doi.org/10.5281/zenodo.24680132).
+As pastas `dados/` (arquivos brutos e intermediários) não são versionadas no Git pelo volume. Os dados consolidados são publicados no [Zenodo](https://doi.org/10.5281/zenodo.24680131).
 
 ---
 
@@ -84,7 +103,7 @@ Data-Warehouse-Dengue-Brasil/
 
 - Python 3.13;
 - PostgreSQL instalado e em execução;
-- arquivos locais indicados no passo 6, para as fontes não automatizadas via API.
+- arquivos manuais indicados no passo 6 (SINAN, SNIS/SINISA e SIOPS não têm download automatizado estável).
 
 ### Passo a passo
 
@@ -95,186 +114,173 @@ Data-Warehouse-Dengue-Brasil/
    cd Data-Warehouse-Dengue-Brasil
    ```
 
-2. **Crie um ambiente virtual e instale as dependências:**
+2. **Crie o ambiente virtual e instale as dependências:**
 
    ```bash
    python -m venv .venv
    ```
 
-   No Windows (PowerShell):
-
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
-
-   No Linux/macOS:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-   Com o ambiente ativado, instale as dependências:
+   No Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+   No Linux/macOS: `source .venv/bin/activate`
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Crie o banco de dados vazio no PostgreSQL:**
+3. **Crie o banco de dados vazio:**
 
    ```sql
-   CREATE DATABASE dw_dengue;
+   CREATE DATABASE dw_arboviroses;
    ```
 
-4. **Crie a estrutura do data warehouse:**
-
-   Execute o arquivo `sql/schema.sql` no banco `dw_dengue` recém-criado. Esse arquivo cria as dimensões, as tabelas fato, os índices e as *views* analíticas.
-
-5. **Configure as variáveis de ambiente:**
-
-   Copie `.env.example` para `.env` na raiz do projeto e informe a string de conexão local. Exemplo de formato:
+4. **Configure a conexão:** copie `.env.example` para `.env` e informe a string local:
 
    ```dotenv
-   DATABASE_URL=postgresql+psycopg2://usuario:senha@localhost:5432/dw_dengue
+   DATABASE_URL=postgresql+psycopg2://usuario:senha@localhost:5432/dw_arboviroses
    ```
 
-   Substitua `usuario` e `senha` pelas credenciais do seu PostgreSQL local. O arquivo `.env` não deve ser versionado.
+   O `.env` nunca deve ser versionado.
 
-6. **Disponibilize os arquivos locais não automatizados via API:**
+5. **Disponibilize as fontes manuais** nas pastas esperadas pelo notebook:
 
-   - `dados_dengue/` — CSVs anuais de notificações de dengue do SINAN (`DENGBR10.csv` a `DENGBR25.csv`);
-   - `dados_indicadores/despesas/` — CSV exportado do SIOPS (`dados_SIOPS.csv`);
-   - `dados_indicadores/snis/` — CSV da série histórica do SNIS (2010–2022);
-   - `dados_indicadores/sinisa/` — planilhas `.xlsx` municipais de água e esgoto do SINISA (2023–2024).
+   | Fonte | Destino | Origem |
+   | :--- | :--- | :--- |
+   | SINAN (dengue, chikungunya, zika) | `dados/notificacoes/sinan/{dengue,chikungunya,zika}/` | [OpenDataSUS](https://opendatasus.saude.gov.br/) / DATASUS |
+   | SNIS (≤2022) e SINISA (≥2023) | `dados/indicadores/snis/` e `dados/indicadores/sinisa/` | [Ministério das Cidades](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) |
+   | SIOPS (despesa em saúde) | `dados/indicadores/despesas/dados_SIOPS.csv` | [SIOPS/MS](https://www.gov.br/saude/pt-br/acesso-a-informacao/siops) |
+   | Atlas Brasil Censo 2022 (opcional) | `dados/indicadores/atlas_censo/` | [Atlas do Desenvolvimento Humano](http://www.atlasbrasil.org.br/) |
 
-   As bases do IBGE, do SUS, do Zenodo/ERA5-Land (`brclim`), do Ipeadata e do TabNet/DATASUS — SIM, SINASC, CNES UBS e CNES ACS — são baixadas automaticamente pelo notebook.
+   Todo o restante é automático: IBGE (localidades e SIDRA), regiões de saúde do SUS, ERA5-Land/`brclim` (Zenodo), TabNet/DATASUS (população, CNES, SIM infantil, SINASC, UBS, ACS), FTP do DATASUS (SIM, SIH e leitos UTI do CNES), API do e-Gestor AB/APS e Ipeadata (Atlas 2010).
 
-7. **Execute o pipeline:**
+6. **Execute o pipeline:** abra `etl_dw_arboviroses.ipynb` e execute as células em ordem, da **Seção 0** (configuração) à **Seção 11** (data marts e auditoria). A Seção 1 aplica `sql/schema.sql`; a célula final imprime a auditoria de completude e integridade e salva os relatórios em `dados/auditoria/`.
 
-   Abra `etl_dw_dengue.ipynb` no VS Code ou no Jupyter e execute as células em ordem, da **Seção 0** até a **Seção 6**.
+> A carga completa é longa — o download e a conversão dos arquivos do SIH, em particular, levam horas na primeira execução. O pipeline é idempotente e pula arquivos já baixados/convertidos, então execuções seguintes são incrementais.
 
 ---
 
-## 5. Exemplo de consulta analítica (SQL)
+## 5. Exemplos de consulta analítica (SQL)
 
-Top 10 municípios do Espírito Santo (`ES`) com maior taxa de incidência de dengue por 100 mil habitantes em 2024:
+Incidência de casos prováveis de dengue por 100 mil habitantes, por UF, em 2024:
 
 ```sql
 SELECT
-    cidade,
-    regional,
-    populacao,
-    total_notificacoes,
-    total_obitos,
-    taxa_incidencia_100k,
-    despesas,
-    ubs,
-    acs
-FROM vw_dengue_anual_municipio
-WHERE uf = 'ES'
-  AND ano = 2024
-ORDER BY taxa_incidencia_100k DESC NULLS LAST
+    l.uf,
+    SUM(f.qtd_casos_provaveis) AS casos_provaveis,
+    SUM(i.populacao)           AS populacao,
+    ROUND(SUM(f.qtd_casos_provaveis) * 100000.0 / SUM(i.populacao), 2)
+        AS incidencia_100k
+FROM f_notificacao_arbovirose f
+JOIN d_tempo      t ON t.id_tempo = f.id_tempo
+JOIN d_doenca     d ON d.id_doenca = f.id_doenca
+JOIN d_localidade l ON l.id_localidade = f.id_localidade_residencia
+JOIN f_indicadores_municipais i
+  ON i.id_localidade = f.id_localidade_residencia AND i.ano = t.ano
+WHERE t.ano = 2024 AND d.doenca = 'Dengue'
+GROUP BY l.uf
+ORDER BY incidencia_100k DESC;
+```
+
+Municípios que mais internam residentes de outros municípios (polos hospitalares), 2024:
+
+```sql
+SELECT
+    lo.municipio AS polo, lo.uf,
+    SUM(f.qtd_internacoes) AS internacoes_de_nao_residentes
+FROM f_internacao_arbovirose f
+JOIN d_tempo t ON t.id_tempo = f.id_tempo
+JOIN d_localidade lo ON lo.id_localidade = f.id_localidade_ocorrencia
+WHERE t.ano = 2024
+  AND f.id_localidade_residencia <> f.id_localidade_ocorrencia
+GROUP BY lo.municipio, lo.uf
+ORDER BY internacoes_de_nao_residentes DESC
 LIMIT 10;
 ```
 
 ---
 
-## 6. Fontes de dados e referências
+## 6. Fontes de dados
 
-| Domínio | Base / órgão | Coleta no pipeline | Referência / acesso |
-| --- | --- | --- | --- |
-| **Localidades** | IBGE — API de Localidades | Automática (REST API) | [API de Localidades do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/municipios) |
-| **Regiões de saúde** | Ministério da Saúde / OpenDataSUS | Automática (ZIP/CSV) | [OpenDataSUS](https://opendatasus.saude.gov.br/) — macrorregiões e regiões de saúde |
-| **Dengue (notificações e óbitos)** | SINAN / DATASUS (`DENGBR`) | Local (`dados_dengue/`) | [DATASUS — transferência de arquivos](https://datasus.saude.gov.br/transferencia-de-arquivos/) |
-| **Clima municipal** | ERA5-Land — indicadores zonais municipais (`brclim` / Copernicus ECMWF) | Automática (API Zenodo + DuckDB) | Saldanha, R. et al. (2024). *Zonal statistics datasets of climate indicators for Brazilian municipalities*. Environmental Data Science. [Comunidade `brclim` no Zenodo](https://zenodo.org/communities/brclim) |
-| **População e PIB municipal** | IBGE / SIDRA (Censos 2010/2022, EstimaPop e PIB) | Automática (API SIDRA) | [API SIDRA](https://apisidra.ibge.gov.br/) — tabelas 202, 4714, 6579 e 5938 |
-| **IDHM e índice de Gini** | Atlas do Desenvolvimento Humano / Ipeadata | Automática (API OData4) | [Ipeadata OData4](http://www.ipeadata.gov.br/api/odata4) — séries `ADH_IDHM` e `ADH_GINI` |
-| **Mortalidade infantil** | SIM (óbitos infantis) e SINASC (nascidos vivos) | Automática (TabNet/DATASUS) | TabNet/DATASUS |
-| **Estrutura de saúde (UBS e ACS)** | CNES — estabelecimentos e profissionais (CBO 515105) | Automática (TabNet/DATASUS) | TabNet/DATASUS |
-| **Despesas em saúde** | SIOPS — Ministério da Saúde (indicador 2.1, R$/hab) | Local (`dados_indicadores/despesas/`) | [SIOPS](https://www.gov.br/saude/pt-br/acesso-a-informacao/siops) |
-| **Saneamento e urbanização** | SNIS (até 2022) e SINISA (2023–2024) — Ministério das Cidades | Local (`snis/` e `sinisa/`) | [SNIS](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/snis) / [SINISA](https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa) |
+| Domínio | Base / órgão | Coleta |
+| :--- | :--- | :--- |
+| Localidades e territorialização | IBGE (API de Localidades); Ministério da Saúde/OpenDataSUS (regiões e macrorregiões de saúde) | Automática |
+| Centroides municipais | `kelvins/municipios-brasileiros` (GitHub) | Automática (cache) |
+| Notificações | SINAN/DATASUS (dengue, chikungunya, zika) | Manual |
+| Mortalidade | SIM/DATASUS (microdados DORES, FTP) | Automática |
+| Internações | SIH/SUS (AIH reduzidas, FTP) | Automática |
+| Capacidade hospitalar | CNES — TabNet (leitos SUS, estabelecimentos) e FTP (leitos UTI) | Automática |
+| Atenção primária | e-Gestor AB/APS (cobertura e equipes); CNES (ACS CBO 515105, UBS) | Automática |
+| Clima municipal | ERA5-Land, estatísticas zonais do projeto `brclim` (Zenodo) | Automática |
+| População e PIB | IBGE/SIDRA; população por idade/sexo via TabNet MS/IBGE | Automática |
+| Contexto censitário | Atlas do Desenvolvimento Humano via Ipeadata | Automática |
+| Mortalidade infantil | SIM e SINASC via TabNet | Automática |
+| Despesa em saúde | SIOPS/MS | Manual |
+| Saneamento | SNIS (≤2022) e SINISA (≥2023), Ministério das Cidades | Manual |
 
-### Notas metodológicas
+Referência climática: Saldanha, R. et al. (2024). *Zonal statistics datasets of climate indicators for Brazilian municipalities*. Environmental Data Science. Comunidade `brclim` no Zenodo: https://zenodo.org/communities/brclim
 
-- **Compatibilização IBGE (6 vs. 7 dígitos):** sistemas legados do DATASUS (SINAN, SIM, SINASC e CNES) utilizam os seis primeiros dígitos do código municipal, sem o dígito verificador. O pipeline realiza o cruzamento padronizado com a chave oficial de sete dígitos de `d_localidade`.
-- **Homogeneidade climática (ERA5-Land):** toda a série 2010–2025 de `f_clima` utiliza exclusivamente os indicadores zonais municipais derivados do ERA5-Land (`brclim`/Zenodo), adotando a **média espacial (`mean`)** dentro do polígono municipal para todas as variáveis e a **temperatura média diária nativa** (`2m_temperature_mean`). A agregação por semana epidemiológica (padrão SINAN/CDC, de domingo a sábado) aplica `SUM` para precipitação, `MAX`/`MIN` para extremos térmicos e `AVG` para temperatura média e umidade relativa.
-- **Interpolação populacional (2023):** como o IBGE não publicou a EstimaPop para 2023, a população municipal desse ano é estimada pela média aritmética entre o Censo 2022 e a EstimaPop 2024.
-- **Transição SNIS → SINISA e lacunas oficiais:** a série de abastecimento de água e esgotamento sanitário utiliza o SNIS até 2022 e os indicadores oficiais do SINISA (`IAG0001` e `IES0001`) em 2023–2024, com teto metodológico de 100%. Valores ainda não consolidados oficialmente — como PIB municipal dos anos mais recentes, IDHM/Gini censitários e SINISA 2025 — são mantidos como `NULL`, sem imputação artificial.
-- **Migração do Espírito Santo (2020+):** a partir de 2020, o Espírito Santo migrou suas notificações de dengue do SINAN para o sistema próprio e-SUS VS, gerando sub-registro expressivo na base nacional do SINAN a partir desse período. Essa quebra de comparabilidade deve ser considerada em qualquer análise temporal ou territorial que inclua o estado.
+### Limitações e quebras de série conhecidas
 
----
-
-## 7. Visualização interativa — Observatório da Dengue (Tableau Public)
-
-Para facilitar a exploração dos dados integrados no `dw_dengue` (2010–2025) por pesquisadores e gestores de saúde, foi desenvolvido um painel interativo publicado no **Tableau Public**. A interface consome a arquitetura em constelação de fatos — notificações, indicadores municipais e clima — e organiza a navegação em cinco módulos inspirados no modelo de Donabedian adaptado à vigilância epidemiológica.
-
-> **Acesso direto:** [Abrir o Observatório da Dengue no Tableau Public](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link)
-
-![Prévia do Observatório da Dengue](docs/preview_observatorio.png)
-
-### Estrutura dos painéis
-
-| Página | Eixo analítico | Principais recursos e visualizações |
-| --- | --- | --- |
-| **1. Panorama** | Desfechos epidemiológicos | Cartões de KPIs nacionais, mapa coroplético municipal dinâmico (incidência, mortalidade, letalidade e notificações) e análise de quadrante/desempenho territorial |
-| **2. Contexto e estrutura** | Determinantes socioambientais e saúde | Cruzamento dinâmico de 10 indicadores municipais — saneamento, IDHM, Gini, PIB per capita, UBS, ACS e despesas em saúde — contra desfechos da dengue, por meio de mapa, comparativo regional e dispersão com regressão linear ($R^2$ e p-valor) |
-| **3. Perfil e sazonalidade** | Dinâmica temporal e demográfica | Série histórica anual (2010–2025) com eixo duplo (volume × letalidade), curva sazonal por semana epidemiológica e estação, pirâmide etária por sexo e taxa de letalidade por faixa etária |
-| **4. Dinâmica climática** | Variáveis meteorológicas | Seletor dinâmico para temperaturas (média, máxima e mínima), precipitação e umidade relativa (ERA5-Land), com mapa municipal, defasagem semanal (*lag* climático × notificações) e série interanual |
-| **5. Governança e metodologia** | Transparência e reprodutibilidade | Documentação da arquitetura dimensional, inventário das fontes integradas, glossário de fórmulas/agregações, limitações metodológicas e licença aberta dos dados (**CC BY 4.0**) |
-
-### Recursos de interatividade e notas técnicas
-
-- **Filtros globais sincronizados:** `Ano`, `UF`, `Regional de Saúde` e `Cidade` atuam de forma integrada entre as páginas analíticas, além da filtragem cruzada por clique nos mapas.
-- **Parâmetros dinâmicos:** permitem alternar métricas epidemiológicas, determinantes estruturais, variáveis climáticas e o limiar mínimo de casos (*corte de casos*), para evitar distorções na letalidade de municípios com baixo volume de notificações.
-- **Agregação de indicadores:** indicadores estruturais e climáticos são agregados pela **média** no recorte selecionado, para evitar somas cumulativas artificiais entre anos ou municípios.
-- **Ressalva metodológica (ES 2020+):** a migração das notificações do Espírito Santo do SINAN para o e-SUS VS a partir de 2020 está sinalizada nas notas de rodapé e na página de governança do painel.
+- **Chikungunya (~2014/2015) e zika (~2015/2016)** entram na série depois da dengue; ausência anterior não é zero comparável.
+- **Espírito Santo (2020+):** migração das notificações para o e-SUS VS estadual, com sub-registro no SINAN nacional.
+- **SIM 2025 é preliminar** e sujeito a revisão oficial.
+- **Definições de caso confirmado e grave diferem por agravo**; gravidade é comparável sobretudo para dengue.
+- **SIH conta AIH financiadas pelo SUS**, não pessoas únicas nem internações privadas.
+- **Capacidade do CNES é cadastro**, não leito livre ou funcionante.
+- **Disponibilidade desigual dos indicadores anuais** (PIB com defasagem, saneamento com troca SNIS→SINISA em 2023, população urbana censitária). A completude medida está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md#5-completude-medida-indicadores-e-capacidade).
 
 ---
 
-## 8. Acesso aos dados, licenças e citação
+## 7. Acesso aos dados, licenças e citação
 
-O conjunto de dados consolidado do `dw_dengue` — tabelas fato e dimensões em formato aberto, acompanhadas do dicionário de dados — está arquivado no **Zenodo**.
+Os dados consolidados são arquivados no **Zenodo** como novas versões do mesmo registro, preservando o acesso e a citação das versões anteriores:
 
-- **Conjunto de dados no Zenodo (DOI):** https://doi.org/10.5281/zenodo.25534859
-- **Painel interativo (Tableau Public):** [Observatório da Dengue (2010–2025)](https://public.tableau.com/shared/ZJWQ6FZ4Y?:display_count=n&:origin=viz_share_link)
+- **DOI conceitual (sempre a versão mais recente):** https://doi.org/10.5281/zenodo.24680131
+- **v1.0.1 (somente dengue):** https://doi.org/10.5281/zenodo.25534859
+- **Painel da v1:** [Observatório da Dengue no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatoriodaDengue/PanoramaEpidemiolgicodaDenguenoBrasil20102025)
 
 ### Licenças
 
-- **Código-fonte e scripts:** licença [MIT](LICENSE).
-- **Dados consolidados publicados no Zenodo:** licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), permitindo reutilização e adaptação mediante atribuição.
+- **Código-fonte e scripts:** [MIT](LICENSE).
+- **Dados consolidados no Zenodo:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com atribuição.
 
-As licenças acima não alteram os termos de uso das bases originais mantidas pelos respectivos órgãos e instituições.
+As licenças não alteram os termos das bases originais dos respectivos órgãos.
 
 ### Como citar
 
-Se utilizar este repositório, o painel ou a base de dados em pesquisas ou publicações, cite como:
-
 ```bibtex
-@dataset{santos_2026_dw_dengue,
+@dataset{santos_2026_dw_arboviroses,
   author    = {Santos, Felipe Duque dos},
-  title     = {DW Dengue Brasil: Data Warehouse Multidimensional de Dengue, Clima (ERA5-Land) e Indicadores Municipais (2010--2025)},
-  version   = {1.0.1},
+  title     = {DW Arboviroses Brasil: Data Warehouse Multidimensional de Dengue,
+               Chikungunya e Zika, Mortalidade, Internações, Capacidade
+               Assistencial, Clima e Indicadores Municipais (2010--2025)},
+  version   = {2.0.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25534859},
-  url       = {https://doi.org/10.5281/zenodo.25534859}
+  doi       = {10.5281/zenodo.24680131},
+  url       = {https://doi.org/10.5281/zenodo.24680131}
 }
 ```
 
+> Ao publicar a v2.0.0 no Zenodo, substitua o DOI conceitual pelo DOI específico da versão no BibTeX e no selo do topo deste README.
+
 ---
 
-## 9. Histórico de versões
+## 8. Histórico de versões
+
+### v2.0.0 — dezembro de 2026
+
+- Escopo ampliado para dengue, chikungunya e zika (`d_doenca`), com esquema incompatível com a v1.
+- Novas dimensões `d_raca_cor` e `d_gestacao`; `d_perfil` restrita a sexo × faixa etária.
+- Novas fatos: óbitos do SIM, internações do SIH (com fluxo residência–ocorrência), capacidade mensal da rede, população por perfil e contexto censitário.
+- Classificação SINAN completa: notificações, casos prováveis, confirmados, graves e óbitos da notificação.
+- Unidades revistas: coberturas em percentual, ACS/UBS por mil habitantes, APS na métrica oficial do e-Gestor.
+- Seis data marts materializados e auditoria de completude/integridade embutida no ETL.
+- Notebook reorganizado em seções modulares, com fontes automáticas/manuais declaradas e dependências fixadas.
 
 ### v1.0.1 — dezembro de 2026
 
-- Atualização documental de fechamento da versão 1.
-- Identificação explícita do escopo, do status encerrado e da transição para a futura versão 2.0.0.
-- Correções no comando de clonagem, na ativação do ambiente virtual e no BibTeX.
-- Padronização das informações sobre Python, estrutura do repositório, disponibilidade dos indicadores, contagem de indicadores e licenças do código e dos dados.
-- Revisão do DICIONARIO_DE_DADOS.md contra o sql/schema.sql, com tipos, precisões, restrições, índices e colunas das views detalhados.
-- Nenhuma alteração nos dados consolidados, no esquema dimensional ou no pipeline ETL.
+- Fechamento documental da versão 1 (somente dengue): README e dicionário revisados, sem alteração de dados, esquema ou ETL. DOI: 10.5281/zenodo.25534859.
 
-### v1.0.0 — 2026
+### v1.0.0 — novembro de 2026
 
-- Primeira versão pública do `dw_dengue`.
-- Modelo dimensional centrado em dengue, clima municipal e indicadores municipais, com cobertura nominal de 2010 a 2025.
-- Pipeline ETL em Python, esquema PostgreSQL, *views* analíticas, dicionário de dados, conjunto de dados publicado no Zenodo e painel Observatório da Dengue no Tableau Public.
+- Primeira versão pública do DW Dengue Brasil: dengue, clima ERA5-Land e indicadores municipais (2010–2025), com painel Observatório da Dengue no Tableau Public.

@@ -1,40 +1,35 @@
-# ==========================================
-# Credenciais e variáveis de ambiente locais
-# ==========================================
+# Variáveis de ambiente e credenciais
 .env
-.env.local
+.env.*
+!.env.example
 
-# ==========================================
-# Dados brutos pesados (não versionar no Git)
-# ==========================================
-dados_dengue/
-dados_era5/
-dados_indicadores/
-export_zenodo_v1.0/
-*.parquet
-*.part
+# Dados brutos, caches e arquivos pesados (mantém apenas os relatórios finais de auditoria)
+dados/**
+!dados/auditoria/
+!dados/auditoria/completude_dw_v2_*.json
+!dados/auditoria/completude_indicadores_v2_*.csv
+
+# Extensões de dados grandes (caso fiquem fora de dados/)
+*.dbc
 *.dbf
+*.dbc.part
+*.part
+*.parquet
 *.zip
 
-# ==========================================
-# Ambientes virtuais e caches do Python
-# ==========================================
-.venv/
-venv/
-env/
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+.venv/
+venv/
+env/
 
-# ==========================================
 # Jupyter Notebook
-# ==========================================
 .ipynb_checkpoints/
+*/.ipynb_checkpoints/*
 
-# ==========================================
-# Sistema operacional e editor (VS Code)
-# ==========================================
-.vscode/
-.DS_Store
-Thumbs.db
-desktop.ini
+# Logs e temporários
+*.log
+duckdb_tmp/

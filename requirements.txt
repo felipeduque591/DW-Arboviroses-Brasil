@@ -1,16 +1,25 @@
-# Manipulação e análise de dados
-pandas>=2.0.0
-numpy>=1.26.0
-duckdb>=1.0.0
+# DW-ArbovirosesBR v2.0.0 — Dependências do Pipeline ETL (Python 3.13)
+# Para instalar: pip install -r requirements.txt
 
-# Conexão e carga no PostgreSQL
-SQLAlchemy>=2.0.0
+# Manipulação de dados e processamento colunar
+pandas>=2.2.0
+numpy>=2.0.0
+pyarrow>=17.0.0
+duckdb>=1.1.0
+openpyxl>=3.1.5
+
+# Banco de dados PostgreSQL e configuração de ambiente
+SQLAlchemy>=2.0.35
 psycopg2-binary>=2.9.9
-python-dotenv>=1.0.0
+python-dotenv>=1.0.1
 
-# Extração de APIs e automação Web (TabNet / Zenodo)
-requests>=2.31.0
-beautifulsoup4>=4.12.0
+# Extração web, APIs e parsing HTML (IBGE, Zenodo, e-Gestor, TabNet)
+requests>=2.32.3
+beautifulsoup4>=4.12.3
 
-# Leitura de planilhas Excel (SINISA)
-openpyxl>=3.1.0
+# Leitura e conversão de microdados DATASUS (.dbc / .dbf)
+pyreaddbc>=1.2.0
+dbfread>=2.0.7
+
+# Execução do notebook (opcional, caso não use VS Code/Jupyter global)
+ipykernel>=6.29.5
