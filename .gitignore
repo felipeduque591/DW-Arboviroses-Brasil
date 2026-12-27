@@ -6,8 +6,8 @@
 # Dados brutos, caches e arquivos pesados (mantém apenas os relatórios finais de auditoria)
 dados/**
 !dados/auditoria/
-!dados/auditoria/completude_dw_v2_*.json
-!dados/auditoria/completude_indicadores_v2_*.csv
+!dados/auditoria/completude_dw_v2*.json
+!dados/auditoria/completude_indicadores_v2*.csv
 
 # Extensões de dados grandes (caso fiquem fora de dados/)
 *.dbc
