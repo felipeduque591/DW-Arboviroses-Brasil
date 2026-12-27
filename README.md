@@ -85,6 +85,9 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 Data-Warehouse-Dengue-Brasil/
 ├── sql/
 │   └── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
+├── scripts/
+│   ├── exportar_zenodo_v2.py       # Gera o pacote de depósito do Zenodo
+│   └── validar_pacote_zenodo.py    # Audita integridade do pacote gerado
 ├── docs/
 │   └── preview_observatorio.png    # Prévia do painel Observatório da Dengue (v1)
 ├── dados/auditoria/                # Relatórios agregados de completude da carga v2
