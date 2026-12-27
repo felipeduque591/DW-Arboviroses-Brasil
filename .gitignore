@@ -33,3 +33,7 @@ env/
 # Logs e temporários
 *.log
 duckdb_tmp/
+
+# Pacotes de exportação gerados localmente
+exports/
+*.duckdb

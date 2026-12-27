@@ -285,6 +285,7 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
 ### v1.0.1 — dezembro de 2026
 
 - Fechamento documental da versão 1 (somente dengue): README e dicionário revisados, sem alteração de dados, esquema ou ETL. DOI: 10.5281/zenodo.25534859.
+- Painel público da v1: [Observatório da Dengue no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatoriodaDengue/PanoramaEpidemiolgicodaDenguenoBrasil20102025).
 
 ### v1.0.0 — novembro de 2026
 
