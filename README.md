@@ -82,7 +82,7 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 ## 3. Estrutura do repositório
 
 ```text
-Data-Warehouse-Dengue-Brasil/
+DW-Arboviroses-Brasil/
 ├── sql/
 │   └── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
 ├── scripts/
@@ -118,8 +118,8 @@ Os arquivos brutos e intermediários em `dados/` não são versionados no Git pe
 1. **Clone o repositório:**
 
    ```bash
-   git clone https://github.com/felipeduque591/Data-Warehouse-Dengue-Brasil.git
-   cd Data-Warehouse-Dengue-Brasil
+   git clone https://github.com/felipeduque591/DW-Arboviroses-Brasil.git
+   cd DW-Arboviroses-Brasil
    ```
 
 2. **Crie o ambiente virtual e instale as dependências:**
