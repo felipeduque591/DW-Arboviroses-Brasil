@@ -1,6 +1,6 @@
 # Dicionário de Dados — DW Arboviroses Brasil (`v2.0.0`)
 
-Documentação das dimensões conformadas, tabelas fato e *data marts* materializados do Data Warehouse de arboviroses, implementado em PostgreSQL e construído pelo pipeline `etl_dw_arboviroses.ipynb`. A cobertura nominal é de **5.571 municípios brasileiros, de 2010 a 2025**, para **dengue, chikungunya e zika**.
+Documentação das dimensões conformadas, tabelas fato e *data marts* materializados do Data Warehouse de arboviroses, implementado em PostgreSQL e construído pelo pipeline `etl_dw_arboviroses.ipynb`. A cobertura nominal é de **5.571 municípios brasileiros, de 2010 a 2025**, para **dengue, chikungunya e zika**. A linhagem de cada atributo — nome original na fonte, transformação e nome no DW — está em [TRANSFORMACOES_ETL.md](TRANSFORMACOES_ETL.md), na raiz do repositório.
 
 > **Versão:** 2.0.0
 > **Escopo:** dengue, chikungunya e zika, 2010–2025
@@ -168,10 +168,10 @@ Condição gestacional e trimestre, restrita às combinações válidas.
 >
 > **2025 é preliminar:** os microdados de 2025 são salvos como preliminares no ETL e permanecem sujeitos a revisão oficial do SIM.
 
-### `f_internacao_arbovirose` — 289.848 linhas
+### `f_internacao_arbovirose` — 847.100 linhas
 
 **Grão:** semana epidemiológica × residência × ocorrência × doença × perfil × raça/cor.
-**Período:** 2010–2025 · **Municípios de residência presentes:** 5.030.
+**Período:** 2010–2025 · **Municípios de residência presentes:** 5.374.
 
 | Coluna | Tipo | Chave | Unidade | Descrição | Fonte |
 | :--- | :--- | :---: | :--- | :--- | :--- |
@@ -296,9 +296,9 @@ Seis *materialized views* pré-agregadas e indexadas, atualizadas por `CALL refr
 | :--- | :--- | ---: | :--- |
 | `dm_panorama_anual_municipio` | Ano × município × doença | 267.363 | Panorama anual: casos, óbitos, incidência e indicadores municipais |
 | `dm_perfil_demografico_anual` | Ano × município × doença × perfil | 8.555.616 | Pirâmides etárias e incidência por idade/sexo |
-| `dm_equidade_raca_gestacao` | Ano × doença × raça/cor × gestação (agregado) | 67.437 | Equidade: distribuição por raça/cor e gestação |
+| `dm_equidade_raca_gestacao` | Ano × doença × raça/cor × gestação (agregado) | 68.220 | Equidade: distribuição por raça/cor e gestação |
 | `dm_semanal_clima_arbovirose` | Semana × município × doença | 13.935.315 | Série semanal com clima, incluindo semanas de zero casos |
-| `dm_fluxo_hospitalar_mensal` | Mês × residência × ocorrência | 121.409 | Fluxo hospitalar residência–ocorrência |
+| `dm_fluxo_hospitalar_mensal` | Mês × residência × ocorrência | 227.149 | Fluxo hospitalar residência–ocorrência |
 | `dm_capacidade_assistencial` | Ano × mês × município | 1.069.206 | Capacidade instalada da rede assistencial |
 
 > Os marts são derivados: qualquer divergência entre mart e fato deve ser resolvida a favor da fato, com novo `refresh_all_marts()`.

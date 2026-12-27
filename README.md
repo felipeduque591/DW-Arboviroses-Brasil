@@ -13,6 +13,8 @@
 
 Pipeline **ETL ponta a ponta, modular e idempotente** que integra notificações (SINAN), mortalidade (SIM), internações e fluxo hospitalar (SIH/SUS), capacidade assistencial (CNES + e-Gestor APS), clima semanal (ERA5-Land via `brclim`), demografia por idade e sexo (IBGE/DATASUS), indicadores municipais anuais e contexto censitário, em um Data Warehouse multidimensional pronto para consultas analíticas (OLAP), painéis e aprendizado de máquina.
 
+A documentação está dividida em três arquivos na raiz: este README (visão geral e reprodução), o [Dicionário de Dados](DICIONARIO_DE_DADOS.md) (tabelas, atributos, unidades e interpretação) e as [Transformações do ETL](TRANSFORMACOES_ETL.md) (linhagem atributo por atributo: nome original na fonte → transformação → nome no DW).
+
 A definição completa de tabelas, atributos, unidades, grãos e regras de interpretação está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md).
 
 ---
@@ -36,7 +38,7 @@ A definição completa de tabelas, atributos, unidades, grãos e regras de inter
 | :--- | :--- | :--- | ---: |
 | `f_notificacao_arbovirose` | Semana × residência × doença × perfil × raça/cor × gestação | Notificações, casos prováveis, confirmados, graves, óbitos da notificação | 13.909.889 |
 | `f_obito_arbovirose` | Semana × residência × ocorrência × doença × perfil × raça/cor | Óbitos SIM por causa básica, óbitos em gestação/puerpério | 17.350 |
-| `f_internacao_arbovirose` | Semana × residência × ocorrência × doença × perfil × raça/cor | Internações (AIH), óbitos hospitalares, dias de permanência/UTI, valor SUS | 289.848 |
+| `f_internacao_arbovirose` | Semana × residência × ocorrência × doença × perfil × raça/cor | Internações (AIH), óbitos hospitalares, dias de permanência/UTI, valor SUS | 847.100 |
 | `f_capacidade_rede` | Ano × mês × município de ocorrência | Leitos SUS, leitos UTI, estabelecimentos, equipes APS | 1.069.206 |
 | `f_clima` | Semana × município | Temperaturas média/mínima/máxima, precipitação, umidade relativa | 4.645.105 |
 | `f_populacao` | Ano × município × perfil | População residente por sexo e faixa etária | 2.851.872 |
@@ -51,9 +53,9 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 | :--- | :--- | ---: |
 | `dm_panorama_anual_municipio` | Panorama anual por município e doença, com indicadores | 267.363 |
 | `dm_perfil_demografico_anual` | Incidência por idade/sexo e pirâmides etárias | 8.555.616 |
-| `dm_equidade_raca_gestacao` | Distribuição por raça/cor e gestação | 67.437 |
+| `dm_equidade_raca_gestacao` | Distribuição por raça/cor e gestação | 68.220 |
 | `dm_semanal_clima_arbovirose` | Série semanal com clima, incluindo semanas de zero casos | 13.935.315 |
-| `dm_fluxo_hospitalar_mensal` | Fluxo residência–ocorrência das internações | 121.409 |
+| `dm_fluxo_hospitalar_mensal` | Fluxo residência–ocorrência das internações | 227.149 |
 | `dm_capacidade_assistencial` | Capacidade instalada mensal da rede | 1.069.206 |
 
 ### Decisões de modelagem que importam para quem usa
@@ -83,8 +85,11 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 Data-Warehouse-Dengue-Brasil/
 ├── sql/
 │   └── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
-├── docs/                           # Documentação complementar e prévias
+├── docs/
+│   └── preview_observatorio.png    # Prévia do painel Observatório da Dengue (v1)
+├── dados/auditoria/                # Relatórios agregados de completude da carga v2
 ├── DICIONARIO_DE_DADOS.md          # Tabelas, atributos, unidades e interpretação
+├── TRANSFORMACOES_ETL.md           # Linhagem atributo por atributo do pipeline
 ├── etl_dw_arboviroses.ipynb        # Pipeline ETL completo e auditado
 ├── requirements.txt                # Dependências Python com versões fixadas
 ├── .env.example                    # Modelo de configuração da conexão
@@ -93,7 +98,7 @@ Data-Warehouse-Dengue-Brasil/
 └── README.md                       # Este arquivo
 ```
 
-As pastas `dados/` (arquivos brutos e intermediários) não são versionadas no Git pelo volume. Os dados consolidados são publicados no [Zenodo](https://doi.org/10.5281/zenodo.24680131).
+Os arquivos brutos e intermediários em `dados/` não são versionados no Git pelo volume; a única exceção são os relatórios agregados de completude em `dados/auditoria/`. Os dados consolidados são publicados no [Zenodo](https://doi.org/10.5281/zenodo.24680131).
 
 ---
 

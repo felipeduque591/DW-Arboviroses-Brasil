@@ -252,7 +252,7 @@ Fonte: AIH reduzidas do SIH/SUS no FTP do DATASUS (`RD{UF}{AA}{MM}.dbc`), com `B
 | `MUNIC_RES` | Código 6/7 dígitos → lookup. | `id_localidade_residencia` |
 | `MUNIC_MOV` | Idem. | `id_localidade_ocorrencia` |
 | `DIAG_PRINC` | CID-10 → doença por prefixo; fora das arboviroses, registro filtrado. | `id_doenca` |
-| `SEXO`, `COD_IDADE`, `IDADE` | Sexo normalizado; idade convertida para anos pela unidade (`COD_IDADE` 2/3 = menor de 1 ano; 4 = anos; 5 = 100 + idade). **Divergência da implementação atual:** `_faixa_etaria_sih` gera faixas decenais (`20 a 29`, `30 a 39`, …, `70 a 79`), mas `d_perfil` contém 19 faixas ordenadas — Menor de 1 ano, 1 a 4, 5 a 9, …, 75 a 79, 80 e mais, Ignorado. O lookup (`sexo`, `faixa_etaria`) não encontra as faixas decenais de 20 a 79 anos, produz `id_perfil` nulo e esses registros são descartados. A correção é gerar diretamente as faixas quinquenais de `d_perfil` e recarregar a fato. | `id_perfil` |
+| `SEXO`, `COD_IDADE`, `IDADE` | Sexo normalizado; idade convertida para anos pela unidade (`COD_IDADE` 2/3 = menor de 1 ano; 4 = anos; 5 = 100 + idade) e agrupada nas 19 faixas ordenadas de `d_perfil`: Menor de 1 ano, 1 a 4, 5 a 9, …, 75 a 79, 80 e mais, Ignorado. | `id_perfil` |
 | `RACA_COR` | Normalização da seção 2. | `id_raca_cor` |
 | — | 1 por AIH. | `qtd_internacoes` |
 | `MORTE` | Indicador `MORTE = 1`. | `qtd_obitos_hospitalares` |
