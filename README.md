@@ -1,13 +1,15 @@
 # DW Arboviroses Brasil
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24680131.svg)](https://doi.org/10.5281/zenodo.24680131)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25693044.svg)](https://doi.org/10.5281/zenodo.25693044)
 [![Dados: CC BY 4.0](https://img.shields.io/badge/Dados-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Código: MIT](https://img.shields.io/badge/C%C3%B3digo-MIT-blue.svg)](LICENSE)
 
 > **Versão:** 2.0.0
 > **Escopo:** dengue, chikungunya e zika · 5.571 municípios · 2010–2025
 > **Modelo:** constelação de fatos em PostgreSQL — 6 dimensões conformadas, 8 tabelas fato, 6 *data marts* materializados
+> **DOI da v2.0.0:** https://doi.org/10.5281/zenodo.25693044
 > **DOI conceitual:** https://doi.org/10.5281/zenodo.24680131 (todas as versões)
+> **Painel interativo:** [Observatório das Arboviroses no Brasil (2010–2025)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima) no Tableau Public
 >
 > A v2.0.0 sucede o **DW Dengue Brasil** (v1.0.1, somente dengue, DOI [10.5281/zenodo.25534859](https://doi.org/10.5281/zenodo.25534859)) com esquema incompatível: três arboviroses, novas dimensões de raça/cor e gestação, óbitos do SIM, internações do SIH, capacidade da rede assistencial, população por perfil e contexto censitário próprio.
 
@@ -16,6 +18,10 @@ Pipeline **ETL ponta a ponta, modular e idempotente** que integra notificações
 A documentação está dividida em três arquivos na raiz: este README (visão geral e reprodução), o [Dicionário de Dados](DICIONARIO_DE_DADOS.md) (tabelas, atributos, unidades e interpretação) e as [Transformações do ETL](TRANSFORMACOES_ETL.md) (linhagem atributo por atributo: nome original na fonte → transformação → nome no DW).
 
 A definição completa de tabelas, atributos, unidades, grãos e regras de interpretação está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md).
+
+[![Observatório das Arboviroses no Brasil (2010–2025) no Tableau Public](docs/preview_observatorio.png)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima)
+
+*Painel interativo da v2 — [Observatório das Arboviroses no Brasil (2010–2025)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima): panorama municipal, clima e sazonalidade com mapas de calor, perfil demográfico e equidade, território e indicadores, rede assistencial e fluxos hospitalares, e página de KPIs com fórmulas explícitas. Construído a partir de oito views agregadas de apresentação (`sql/tableau_views.sql`), com as doenças como colunas de medida.*
 
 ---
 
@@ -75,7 +81,7 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 - **Linguagem e ETL:** Python 3.13 e Jupyter Notebook (`etl_dw_arboviroses.ipynb`), em 11 seções modulares com auditoria final.
 - **Processamento:** `pandas`, `numpy`, `duckdb` (agregação climática semanal sobre Parquet) e `pyreaddbc`/`dbfread` (arquivos DBC do DATASUS).
 - **Integração e coleta:** `SQLAlchemy`, `psycopg2-binary`, `python-dotenv`, `requests` e `beautifulsoup4` — APIs REST/OData, automação de formulários TabNet, FTP do DATASUS e downloads resumíveis.
-- **Visualização:** Tableau Public (painel da v1: Observatório da Dengue; publicação da v2 em preparação).
+- **Visualização:** Tableau Public — [Observatório das Arboviroses no Brasil (2010–2025)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima) (v2), alimentado por views agregadas em `sql/tableau_views.sql` exportadas por `scripts/exportar_tableau.py`; o painel da v1, Observatório da Dengue, permanece publicado como retrato daquela versão.
 
 ---
 
@@ -84,12 +90,14 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 ```text
 DW-Arboviroses-Brasil/
 ├── sql/
-│   └── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
+│   ├── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
+│   └── tableau_views.sql           # Views agregadas de apresentação do painel (opcional)
 ├── scripts/
 │   ├── exportar_zenodo_v2.py       # Gera o pacote de depósito do Zenodo
-│   └── validar_pacote_zenodo.py    # Audita integridade do pacote gerado
+│   ├── validar_pacote_zenodo.py    # Audita integridade do pacote gerado
+│   └── exportar_tableau.py         # Exporta as views do painel em CSV (exports/tableau_v2/)
 ├── docs/
-│   └── preview_observatorio.png    # Prévia do painel Observatório da Dengue (v1)
+│   └── preview_observatorio.png    # Prévia do painel Observatório das Arboviroses (v2)
 ├── dados/auditoria/                # Relatórios agregados de completude da carga v2
 ├── DICIONARIO_DE_DADOS.md          # Tabelas, atributos, unidades e interpretação
 ├── TRANSFORMACOES_ETL.md           # Linhagem atributo por atributo do pipeline
@@ -242,8 +250,10 @@ Referência climática: Saldanha, R. et al. (2024). *Zonal statistics datasets o
 
 Os dados consolidados são arquivados no **Zenodo** como novas versões do mesmo registro, preservando o acesso e a citação das versões anteriores:
 
+- **v2.0.0:** https://doi.org/10.5281/zenodo.25693044
 - **DOI conceitual (sempre a versão mais recente):** https://doi.org/10.5281/zenodo.24680131
 - **v1.0.1 (somente dengue):** https://doi.org/10.5281/zenodo.25534859
+- **Painel da v2:** [Observatório das Arboviroses no Brasil (2010–2025) no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima)
 - **Painel da v1:** [Observatório da Dengue no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatoriodaDengue/PanoramaEpidemiolgicodaDenguenoBrasil20102025)
 
 ### Licenças
@@ -264,12 +274,10 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
   version   = {2.0.0},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24680131},
-  url       = {https://doi.org/10.5281/zenodo.24680131}
+  doi       = {10.5281/zenodo.25693044},
+  url       = {https://doi.org/10.5281/zenodo.25693044}
 }
 ```
-
-> Ao publicar a v2.0.0 no Zenodo, substitua o DOI conceitual pelo DOI específico da versão no BibTeX e no selo do topo deste README.
 
 ---
 
@@ -284,6 +292,8 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
 - Unidades revistas: coberturas em percentual, ACS/UBS por mil habitantes, APS na métrica oficial do e-Gestor.
 - Seis data marts materializados e auditoria de completude/integridade embutida no ETL.
 - Notebook reorganizado em seções modulares, com fontes automáticas/manuais declaradas e dependências fixadas.
+- Pacote publicado no Zenodo (DOI 10.5281/zenodo.25693044): Parquets do núcleo, DuckDB pronto para consulta, documentação, manifesto e checksums.
+- Painel público da v2: [Observatório das Arboviroses no Brasil (2010–2025) no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima), sobre oito views agregadas de apresentação (`sql/tableau_views.sql`).
 
 ### v1.0.1 — dezembro de 2026
 
