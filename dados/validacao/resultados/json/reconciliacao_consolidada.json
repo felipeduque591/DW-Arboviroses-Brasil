@@ -1,0 +1,344 @@
+[
+  {
+    "fonte":"SINAN FTP (2010–2013)",
+    "grao":"Brasil (Dengue) × ano 2010",
+    "total_dw":1021341.0,
+    "total_referencia":1004314.0,
+    "diferenca_abs":17027.0,
+    "diferenca_pct":1.7,
+    "explicacao":"Residência × ano (exclui descartados; NaN se falha)"
+  },
+  {
+    "fonte":"SINAN FTP (2010–2013)",
+    "grao":"Brasil (Dengue) × ano 2011",
+    "total_dw":746846.0,
+    "total_referencia":739375.0,
+    "diferenca_abs":7471.0,
+    "diferenca_pct":1.01,
+    "explicacao":"Residência × ano (exclui descartados; NaN se falha)"
+  },
+  {
+    "fonte":"SINAN FTP (2010–2013)",
+    "grao":"Brasil (Dengue) × ano 2012",
+    "total_dw":600787.0,
+    "total_referencia":580621.0,
+    "diferenca_abs":20166.0,
+    "diferenca_pct":3.47,
+    "explicacao":"Residência × ano (exclui descartados; NaN se falha)"
+  },
+  {
+    "fonte":"SINAN FTP (2010–2013)",
+    "grao":"Brasil (Dengue) × ano 2013",
+    "total_dw":1465903.0,
+    "total_referencia":1455118.0,
+    "diferenca_abs":10785.0,
+    "diferenca_pct":0.74,
+    "explicacao":"Residência × ano (exclui descartados; NaN se falha)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Dengue) × ano 2020",
+    "total_dw":7298.0,
+    "total_referencia":40390.0,
+    "diferenca_abs":-33092.0,
+    "diferenca_pct":-81.93,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Dengue) × ano 2021",
+    "total_dw":8793.0,
+    "total_referencia":16212.0,
+    "diferenca_abs":-7419.0,
+    "diferenca_pct":-45.76,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Dengue) × ano 2022",
+    "total_dw":11185.0,
+    "total_referencia":21766.0,
+    "diferenca_abs":-10581.0,
+    "diferenca_pct":-48.61,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Dengue) × ano 2023",
+    "total_dw":136925.0,
+    "total_referencia":198264.0,
+    "diferenca_abs":-61339.0,
+    "diferenca_pct":-30.94,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Dengue) × ano 2024",
+    "total_dw":138123.0,
+    "total_referencia":265374.0,
+    "diferenca_abs":-127251.0,
+    "diferenca_pct":-47.95,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Dengue) × ano 2025",
+    "total_dw":34075.0,
+    "total_referencia":94911.0,
+    "diferenca_abs":-60836.0,
+    "diferenca_pct":-64.1,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Chikungunya) × ano 2020",
+    "total_dw":4333.0,
+    "total_referencia":12154.0,
+    "diferenca_abs":-7821.0,
+    "diferenca_pct":-64.35,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Chikungunya) × ano 2021",
+    "total_dw":7.0,
+    "total_referencia":3402.0,
+    "diferenca_abs":-3395.0,
+    "diferenca_pct":-99.79,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Chikungunya) × ano 2022",
+    "total_dw":1162.0,
+    "total_referencia":3134.0,
+    "diferenca_abs":-1972.0,
+    "diferenca_pct":-62.92,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Chikungunya) × ano 2023",
+    "total_dw":5323.0,
+    "total_referencia":18651.0,
+    "diferenca_abs":-13328.0,
+    "diferenca_pct":-71.46,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Chikungunya) × ano 2024",
+    "total_dw":12620.0,
+    "total_referencia":23709.0,
+    "diferenca_abs":-11089.0,
+    "diferenca_pct":-46.77,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Chikungunya) × ano 2025",
+    "total_dw":2483.0,
+    "total_referencia":6796.0,
+    "diferenca_abs":-4313.0,
+    "diferenca_pct":-63.46,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Zika) × ano 2020",
+    "total_dw":97.0,
+    "total_referencia":1838.0,
+    "diferenca_abs":-1741.0,
+    "diferenca_pct":-94.72,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Zika) × ano 2021",
+    "total_dw":1.0,
+    "total_referencia":1069.0,
+    "diferenca_abs":-1068.0,
+    "diferenca_pct":-99.91,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Zika) × ano 2022",
+    "total_dw":250.0,
+    "total_referencia":1065.0,
+    "diferenca_abs":-815.0,
+    "diferenca_pct":-76.53,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Zika) × ano 2023",
+    "total_dw":1118.0,
+    "total_referencia":13474.0,
+    "diferenca_abs":-12356.0,
+    "diferenca_pct":-91.7,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Zika) × ano 2024",
+    "total_dw":89.0,
+    "total_referencia":5936.0,
+    "diferenca_abs":-5847.0,
+    "diferenca_pct":-98.5,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"e-SUS VS (ES)",
+    "grao":"ES (Zika) × ano 2025",
+    "total_dw":5.0,
+    "total_referencia":1340.0,
+    "diferenca_abs":-1335.0,
+    "diferenca_pct":-99.63,
+    "explicacao":"Sub-registro do ES no SINAN nacional (2020+)"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2010",
+    "total_dw":1376701.0,
+    "total_referencia":1379054.0,
+    "diferenca_abs":-2353.0,
+    "diferenca_pct":-0.17,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.28%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2011",
+    "total_dw":1146404.0,
+    "total_referencia":1148707.0,
+    "diferenca_abs":-2303.0,
+    "diferenca_pct":-0.2,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.31%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2012",
+    "total_dw":952760.0,
+    "total_referencia":957582.0,
+    "diferenca_abs":-4822.0,
+    "diferenca_pct":-0.5,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.41%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2013",
+    "total_dw":2025095.0,
+    "total_referencia":2027681.0,
+    "diferenca_abs":-2586.0,
+    "diferenca_pct":-0.13,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.04%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2014",
+    "total_dw":544801.0,
+    "total_referencia":961938.0,
+    "diferenca_abs":-417137.0,
+    "diferenca_pct":-43.36,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -8.39%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2015",
+    "total_dw":1663516.0,
+    "total_referencia":2404070.0,
+    "diferenca_abs":-740554.0,
+    "diferenca_pct":-30.8,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -3.51%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2016",
+    "total_dw":2264150.0,
+    "total_referencia":2218953.0,
+    "diferenca_abs":45197.0,
+    "diferenca_pct":2.04,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 1.4%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2017",
+    "total_dw":515958.0,
+    "total_referencia":517365.0,
+    "diferenca_abs":-1407.0,
+    "diferenca_pct":-0.27,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.5%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2018",
+    "total_dw":482363.0,
+    "total_referencia":483923.0,
+    "diferenca_abs":-1560.0,
+    "diferenca_pct":-0.32,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.57%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2019",
+    "total_dw":2261163.0,
+    "total_referencia":2261718.0,
+    "diferenca_abs":-555.0,
+    "diferenca_pct":-0.02,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.3%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2020",
+    "total_dw":1485145.0,
+    "total_referencia":1524101.0,
+    "diferenca_abs":-38956.0,
+    "diferenca_pct":-2.56,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -2.51%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2021",
+    "total_dw":1024386.0,
+    "total_referencia":965073.0,
+    "diferenca_abs":59313.0,
+    "diferenca_pct":6.15,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 2.02%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2022",
+    "total_dw":1399505.0,
+    "total_referencia":2385670.0,
+    "diferenca_abs":-986165.0,
+    "diferenca_pct":-41.34,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 1.13%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2023",
+    "total_dw":1642667.0,
+    "total_referencia":3111918.0,
+    "diferenca_abs":-1469251.0,
+    "diferenca_pct":-47.21,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -4.59%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2024",
+    "total_dw":6551330.0,
+    "total_referencia":10545135.0,
+    "diferenca_abs":-3993805.0,
+    "diferenca_pct":-37.87,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -4.49%"
+  },
+  {
+    "fonte":"InfoDengue (casos)",
+    "grao":"Brasil (Dengue) × ano 2025",
+    "total_dw":1643212.0,
+    "total_referencia":3960528.0,
+    "diferenca_abs":-2317316.0,
+    "diferenca_pct":-58.51,
+    "explicacao":"Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -5.56%"
+  }
+]

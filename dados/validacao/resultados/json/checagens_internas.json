@@ -1,0 +1,26 @@
+[
+  {
+    "checagem":"municipios d_localidade",
+    "resultado":5571.0
+  },
+  {
+    "checagem":"semanas d_tempo",
+    "resultado":835.0
+  },
+  {
+    "checagem":"populacao perfil x total: diferenca maxima ano",
+    "resultado":17316901.0
+  },
+  {
+    "checagem":"coberturas fora de [0,100]",
+    "resultado":0.0
+  },
+  {
+    "checagem":"capacidade negativa",
+    "resultado":0.0
+  },
+  {
+    "checagem":"IDHM\/Gini fora de [0,1]",
+    "resultado":0.0
+  }
+]

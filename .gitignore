@@ -8,6 +8,10 @@ dados/**
 !dados/auditoria/
 !dados/auditoria/completude_dw_v2*.json
 !dados/auditoria/completude_indicadores_v2*.csv
+dados/validacao/fontes/
+!dados/validacao/
+!dados/validacao/resultados/
+!dados/validacao/resultados/**
 
 # Extensões de dados grandes (caso fiquem fora de dados/)
 *.dbc

@@ -3,6 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25693044.svg)](https://doi.org/10.5281/zenodo.25693044)
 [![Dados: CC BY 4.0](https://img.shields.io/badge/Dados-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Código: MIT](https://img.shields.io/badge/C%C3%B3digo-MIT-blue.svg)](LICENSE)
+[![Tableau: Observatório das Arboviroses](https://img.shields.io/badge/Tableau-Observat%C3%B3rio%20das%20Arboviroses-E97627.svg)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima)
 
 > **Versão:** 2.0.0
 > **Escopo:** dengue, chikungunya e zika · 5.571 municípios · 2010–2025
@@ -47,7 +48,7 @@ A definição completa de tabelas, atributos, unidades, grãos e regras de inter
 | `f_internacao_arbovirose` | Semana × residência × ocorrência × doença × perfil × raça/cor | Internações (AIH), óbitos hospitalares, dias de permanência/UTI, valor SUS | 847.100 |
 | `f_capacidade_rede` | Ano × mês × município de ocorrência | Leitos SUS, leitos UTI, estabelecimentos, equipes APS | 1.069.206 |
 | `f_clima` | Semana × município | Temperaturas média/mínima/máxima, precipitação, umidade relativa | 4.645.105 |
-| `f_populacao` | Ano × município × perfil | População residente por sexo e faixa etária | 2.851.872 |
+| `f_populacao` | Ano × município × perfil | População residente por sexo e faixa etária | 3.208.356 |
 | `f_indicadores_municipais` | Ano × município | População, PIB per capita, saneamento, APS/ACS/UBS, despesa em saúde, mortalidade infantil | 89.121 |
 | `f_contexto_censitario` | Ano de referência × município | IDHM, Gini, renda per capita, vulneráveis à pobreza (2010) | 5.564 |
 
@@ -58,7 +59,7 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 | Mart | Uso principal | Linhas |
 | :--- | :--- | ---: |
 | `dm_panorama_anual_municipio` | Panorama anual por município e doença, com indicadores | 267.363 |
-| `dm_perfil_demografico_anual` | Incidência por idade/sexo e pirâmides etárias | 8.555.616 |
+| `dm_perfil_demografico_anual` | Incidência por idade/sexo e pirâmides etárias | 9.625.068 |
 | `dm_equidade_raca_gestacao` | Distribuição por raça/cor e gestação | 68.220 |
 | `dm_semanal_clima_arbovirose` | Série semanal com clima, incluindo semanas de zero casos | 13.935.315 |
 | `dm_fluxo_hospitalar_mensal` | Fluxo residência–ocorrência das internações | 227.149 |
@@ -174,6 +175,12 @@ Os arquivos brutos e intermediários em `dados/` não são versionados no Git pe
 
 ---
 
+### Reuso rápido, sem rodar o ETL
+
+Para consultar os dados publicados sem instalar PostgreSQL nem executar o pipeline completo, o repositório traz notebooks de reuso em `notebooks/`: um baixa o pacote do Zenodo (reaproveitando arquivos já presentes), monta um banco DuckDB local com as 14 tabelas do núcleo, valida as contagens contra a auditoria do pacote e deixa a conexão pronta para consultas SQL que retornam DataFrames pandas — poucos minutos incluindo o download. Outro reconstrói o DW completo em PostgreSQL a partir do pacote publicado. A validação externa (reconciliação com InfoDengue, microdados SINAN reprocessados e e-SUS VS do Espírito Santo) também é um notebook em `notebooks/`, com resultados em `dados/validacao/resultados/`.
+
+---
+
 ## 5. Exemplos de consulta analítica (SQL)
 
 Incidência de casos prováveis de dengue por 100 mil habitantes, por UF, em 2024:
@@ -242,6 +249,7 @@ Referência climática: Saldanha, R. et al. (2024). *Zonal statistics datasets o
 - **Definições de caso confirmado e grave diferem por agravo**; gravidade é comparável sobretudo para dengue.
 - **SIH conta AIH financiadas pelo SUS**, não pessoas únicas nem internações privadas.
 - **Capacidade do CNES é cadastro**, não leito livre ou funcionante.
+- **Classificação final do SINAN degrada ao longo da série:** a razão casos prováveis/notificações cai de 90,8% (2015) para 14,2% (2025) em zika e de 97,1% para 49,9% em chikungunya; para dengue, os descartados deixam de constar no microdado público a partir de 2022 (notificações = casos prováveis). Comparações temporais de casos prováveis devem considerar essa quebra, medida na validação externa.
 - **Disponibilidade desigual dos indicadores anuais** (PIB com defasagem, saneamento com troca SNIS→SINISA em 2023, população urbana censitária). A completude medida está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md#5-completude-medida-indicadores-e-capacidade).
 
 ---
@@ -283,6 +291,10 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
 
 ## 8. Histórico de versões
 
+### Correção pós-v2.0.0 — população menor de 5 anos (a publicar como v2.0.1)
+
+- A `f_populacao` da v2.0.0 não continha as faixas Menor de 1 ano e 1 a 4: a consulta TabNet usava a faixa etária quinquenal (0–4 agrupado), que não casava com a dimensão e era descartada — cerca de 6% da população fora dos denominadores por perfil. Corrigido usando a faixa etária detalhada da mesma fonte, sem mudança de modelo: `f_populacao` passa a 3.208.356 linhas e a soma por perfil fecha com a população total municipal. Pacote regenerado e auditado localmente; depósito como v2.0.1 pendente.
+
 ### v2.0.0 — dezembro de 2026
 
 - Escopo ampliado para dengue, chikungunya e zika (`d_doenca`), com esquema incompatível com a v1.
@@ -299,6 +311,8 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
 
 - Fechamento documental da versão 1 (somente dengue): README e dicionário revisados, sem alteração de dados, esquema ou ETL. DOI: 10.5281/zenodo.25534859.
 - Painel público da v1: [Observatório da Dengue no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatoriodaDengue/PanoramaEpidemiolgicodaDenguenoBrasil20102025).
+
+[![Tableau: Observatório da Dengue (v1)](https://img.shields.io/badge/Tableau-Observat%C3%B3rio%20da%20Dengue%20(v1)-E97627.svg)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatoriodaDengue/PanoramaEpidemiolgicodaDenguenoBrasil20102025)
 
 ### v1.0.0 — novembro de 2026
 

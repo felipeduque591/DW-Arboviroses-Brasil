@@ -1,0 +1,62 @@
+[
+  {
+    "camada":"d_localidade",
+    "tipo_verificacao":"externa",
+    "referencia_ou_checagem":"IBGE Localidades: 5.571 municipios, UF\/regiao"
+  },
+  {
+    "camada":"d_tempo",
+    "tipo_verificacao":"interna",
+    "referencia_ou_checagem":"Calendario epidemiologico: semanas 1-53, continuidade"
+  },
+  {
+    "camada":"d_perfil\/d_raca_cor\/d_gestacao\/d_doenca",
+    "tipo_verificacao":"interna",
+    "referencia_ou_checagem":"Dominios fechados e combinacoes validas"
+  },
+  {
+    "camada":"f_notificacao_arbovirose",
+    "tipo_verificacao":"externa",
+    "referencia_ou_checagem":"TabNet 2014-2025, microdados SINAN 2010-2013, InfoDengue, e-SUS ES 2020+"
+  },
+  {
+    "camada":"f_obito_arbovirose",
+    "tipo_verificacao":"externa parcial",
+    "referencia_ou_checagem":"SIM: totais anuais\/UF conferiveis; gestacao sem referencia agregada publica"
+  },
+  {
+    "camada":"f_internacao_arbovirose",
+    "tipo_verificacao":"externa parcial",
+    "referencia_ou_checagem":"SIH: totais anuais\/UF conferiveis; raca\/cor exige microdado"
+  },
+  {
+    "camada":"f_capacidade_rede",
+    "tipo_verificacao":"interna + faixa",
+    "referencia_ou_checagem":"CNES\/e-Gestor: completude, nao-negatividade, semiaditividade"
+  },
+  {
+    "camada":"f_clima",
+    "tipo_verificacao":"interna + faixa",
+    "referencia_ou_checagem":"brclim\/ERA5-Land: grade semanal, faixas fisicas plausiveis"
+  },
+  {
+    "camada":"f_populacao",
+    "tipo_verificacao":"interna cruzada",
+    "referencia_ou_checagem":"Soma por perfil x populacao total dos indicadores"
+  },
+  {
+    "camada":"f_indicadores_municipais",
+    "tipo_verificacao":"interna + faixa",
+    "referencia_ou_checagem":"Completude por ano e faixas [0,100] nas coberturas"
+  },
+  {
+    "camada":"f_contexto_censitario",
+    "tipo_verificacao":"interna",
+    "referencia_ou_checagem":"IDHM [0,1], Gini [0,1], ano censitario unico"
+  },
+  {
+    "camada":"data marts dm_*",
+    "tipo_verificacao":"interna cruzada",
+    "referencia_ou_checagem":"Totais dos marts x totais dos fatos"
+  }
+]

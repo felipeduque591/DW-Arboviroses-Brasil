@@ -65,7 +65,7 @@ CONTAGENS_ESPERADAS = {
     "f_internacao_arbovirose": 847100,
     "f_capacidade_rede": 1069206,
     "f_clima": 4645105,
-    "f_populacao": 2851872,
+    "f_populacao": 3208356,
     "f_indicadores_municipais": 89121,
     "f_contexto_censitario": 5564,
 }

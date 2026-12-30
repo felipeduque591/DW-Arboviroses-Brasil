@@ -1,0 +1,39 @@
+fonte,grao,total_dw,total_referencia,diferenca_abs,diferenca_pct,explicacao
+SINAN FTP (2010–2013),Brasil (Dengue) × ano 2010,1021341.0,1004314.0,17027.0,1.7,Residência × ano (exclui descartados; NaN se falha)
+SINAN FTP (2010–2013),Brasil (Dengue) × ano 2011,746846.0,739375.0,7471.0,1.01,Residência × ano (exclui descartados; NaN se falha)
+SINAN FTP (2010–2013),Brasil (Dengue) × ano 2012,600787.0,580621.0,20166.0,3.47,Residência × ano (exclui descartados; NaN se falha)
+SINAN FTP (2010–2013),Brasil (Dengue) × ano 2013,1465903.0,1455118.0,10785.0,0.74,Residência × ano (exclui descartados; NaN se falha)
+e-SUS VS (ES),ES (Dengue) × ano 2020,7298.0,40390.0,-33092.0,-81.93,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Dengue) × ano 2021,8793.0,16212.0,-7419.0,-45.76,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Dengue) × ano 2022,11185.0,21766.0,-10581.0,-48.61,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Dengue) × ano 2023,136925.0,198264.0,-61339.0,-30.94,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Dengue) × ano 2024,138123.0,265374.0,-127251.0,-47.95,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Dengue) × ano 2025,34075.0,94911.0,-60836.0,-64.1,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Chikungunya) × ano 2020,4333.0,12154.0,-7821.0,-64.35,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Chikungunya) × ano 2021,7.0,3402.0,-3395.0,-99.79,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Chikungunya) × ano 2022,1162.0,3134.0,-1972.0,-62.92,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Chikungunya) × ano 2023,5323.0,18651.0,-13328.0,-71.46,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Chikungunya) × ano 2024,12620.0,23709.0,-11089.0,-46.77,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Chikungunya) × ano 2025,2483.0,6796.0,-4313.0,-63.46,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Zika) × ano 2020,97.0,1838.0,-1741.0,-94.72,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Zika) × ano 2021,1.0,1069.0,-1068.0,-99.91,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Zika) × ano 2022,250.0,1065.0,-815.0,-76.53,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Zika) × ano 2023,1118.0,13474.0,-12356.0,-91.7,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Zika) × ano 2024,89.0,5936.0,-5847.0,-98.5,Sub-registro do ES no SINAN nacional (2020+)
+e-SUS VS (ES),ES (Zika) × ano 2025,5.0,1340.0,-1335.0,-99.63,Sub-registro do ES no SINAN nacional (2020+)
+InfoDengue (casos),Brasil (Dengue) × ano 2010,1376701.0,1379054.0,-2353.0,-0.17,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.28%
+InfoDengue (casos),Brasil (Dengue) × ano 2011,1146404.0,1148707.0,-2303.0,-0.2,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.31%
+InfoDengue (casos),Brasil (Dengue) × ano 2012,952760.0,957582.0,-4822.0,-0.5,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.41%
+InfoDengue (casos),Brasil (Dengue) × ano 2013,2025095.0,2027681.0,-2586.0,-0.13,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.04%
+InfoDengue (casos),Brasil (Dengue) × ano 2014,544801.0,961938.0,-417137.0,-43.36,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -8.39%
+InfoDengue (casos),Brasil (Dengue) × ano 2015,1663516.0,2404070.0,-740554.0,-30.8,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -3.51%
+InfoDengue (casos),Brasil (Dengue) × ano 2016,2264150.0,2218953.0,45197.0,2.04,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 1.4%
+InfoDengue (casos),Brasil (Dengue) × ano 2017,515958.0,517365.0,-1407.0,-0.27,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.5%
+InfoDengue (casos),Brasil (Dengue) × ano 2018,482363.0,483923.0,-1560.0,-0.32,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.57%
+InfoDengue (casos),Brasil (Dengue) × ano 2019,2261163.0,2261718.0,-555.0,-0.02,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 0.3%
+InfoDengue (casos),Brasil (Dengue) × ano 2020,1485145.0,1524101.0,-38956.0,-2.56,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -2.51%
+InfoDengue (casos),Brasil (Dengue) × ano 2021,1024386.0,965073.0,59313.0,6.15,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 2.02%
+InfoDengue (casos),Brasil (Dengue) × ano 2022,1399505.0,2385670.0,-986165.0,-41.34,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: 1.13%
+InfoDengue (casos),Brasil (Dengue) × ano 2023,1642667.0,3111918.0,-1469251.0,-47.21,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -4.59%
+InfoDengue (casos),Brasil (Dengue) × ano 2024,6551330.0,10545135.0,-3993805.0,-37.87,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -4.49%
+InfoDengue (casos),Brasil (Dengue) × ano 2025,1643212.0,3960528.0,-2317316.0,-58.51,Notificacoes DW x casos InfoDengue; provaveis DW x casprov: -5.56%

@@ -39,7 +39,7 @@ CONTAGENS_ESPERADAS = {
     "f_internacao_arbovirose": 847_100,
     "f_capacidade_rede": 1_069_206,
     "f_clima": 4_645_105,
-    "f_populacao": 2_851_872,
+    "f_populacao": 3_208_356,
     "f_indicadores_municipais": 89_121,
     "f_contexto_censitario": 5_564,
 }
@@ -272,7 +272,6 @@ def main() -> int:
         print(f"AUDITORIA REPROVOU: {len(falhas)} falha(s). Não depositar.")
         return 1
     print("AUDITORIA APROVOU: pacote íntegro e coerente com a auditoria da v2.0.0.")
-    print("Resta, para depois do depósito, o teste de reconstrução no PostgreSQL.")
     return 0
 
 

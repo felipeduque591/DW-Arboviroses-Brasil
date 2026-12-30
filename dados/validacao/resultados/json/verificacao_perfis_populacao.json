@@ -1,0 +1,401 @@
+[
+  {
+    "sexo":"F",
+    "faixa_etaria":"Menor de 1 ano",
+    "ordem_faixa":1,
+    "linhas_populacao":89121,
+    "populacao_total_serie":21880107
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"1 a 4",
+    "ordem_faixa":2,
+    "linhas_populacao":89121,
+    "populacao_total_serie":89484601
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"5 a 9",
+    "ordem_faixa":3,
+    "linhas_populacao":89121,
+    "populacao_total_serie":116182199
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"10 a 14",
+    "ordem_faixa":4,
+    "linhas_populacao":89121,
+    "populacao_total_serie":121981464
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"15 a 19",
+    "ordem_faixa":5,
+    "linhas_populacao":89121,
+    "populacao_total_serie":128962931
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"20 a 24",
+    "ordem_faixa":6,
+    "linhas_populacao":89121,
+    "populacao_total_serie":133040822
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"25 a 29",
+    "ordem_faixa":7,
+    "linhas_populacao":89121,
+    "populacao_total_serie":135223067
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"30 a 34",
+    "ordem_faixa":8,
+    "linhas_populacao":89121,
+    "populacao_total_serie":135184422
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"35 a 39",
+    "ordem_faixa":9,
+    "linhas_populacao":89121,
+    "populacao_total_serie":130598626
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"40 a 44",
+    "ordem_faixa":10,
+    "linhas_populacao":89121,
+    "populacao_total_serie":121567273
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"45 a 49",
+    "ordem_faixa":11,
+    "linhas_populacao":89121,
+    "populacao_total_serie":110645223
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"50 a 54",
+    "ordem_faixa":12,
+    "linhas_populacao":89121,
+    "populacao_total_serie":100270108
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"55 a 59",
+    "ordem_faixa":13,
+    "linhas_populacao":89121,
+    "populacao_total_serie":88565835
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"60 a 64",
+    "ordem_faixa":14,
+    "linhas_populacao":89121,
+    "populacao_total_serie":73885790
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"65 a 69",
+    "ordem_faixa":15,
+    "linhas_populacao":89121,
+    "populacao_total_serie":57948276
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"70 a 74",
+    "ordem_faixa":16,
+    "linhas_populacao":89121,
+    "populacao_total_serie":43660654
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"75 a 79",
+    "ordem_faixa":17,
+    "linhas_populacao":89121,
+    "populacao_total_serie":31459927
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"80 e mais",
+    "ordem_faixa":18,
+    "linhas_populacao":89121,
+    "populacao_total_serie":38648169
+  },
+  {
+    "sexo":"F",
+    "faixa_etaria":"Ignorado",
+    "ordem_faixa":19,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"Menor de 1 ano",
+    "ordem_faixa":1,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"1 a 4",
+    "ordem_faixa":2,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"5 a 9",
+    "ordem_faixa":3,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"10 a 14",
+    "ordem_faixa":4,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"15 a 19",
+    "ordem_faixa":5,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"20 a 24",
+    "ordem_faixa":6,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"25 a 29",
+    "ordem_faixa":7,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"30 a 34",
+    "ordem_faixa":8,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"35 a 39",
+    "ordem_faixa":9,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"40 a 44",
+    "ordem_faixa":10,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"45 a 49",
+    "ordem_faixa":11,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"50 a 54",
+    "ordem_faixa":12,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"55 a 59",
+    "ordem_faixa":13,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"60 a 64",
+    "ordem_faixa":14,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"65 a 69",
+    "ordem_faixa":15,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"70 a 74",
+    "ordem_faixa":16,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"75 a 79",
+    "ordem_faixa":17,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"80 e mais",
+    "ordem_faixa":18,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"I",
+    "faixa_etaria":"Ignorado",
+    "ordem_faixa":19,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"Menor de 1 ano",
+    "ordem_faixa":1,
+    "linhas_populacao":89121,
+    "populacao_total_serie":22930534
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"1 a 4",
+    "ordem_faixa":2,
+    "linhas_populacao":89121,
+    "populacao_total_serie":93797430
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"5 a 9",
+    "ordem_faixa":3,
+    "linhas_populacao":89121,
+    "populacao_total_serie":121754275
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"10 a 14",
+    "ordem_faixa":4,
+    "linhas_populacao":89121,
+    "populacao_total_serie":127080208
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"15 a 19",
+    "ordem_faixa":5,
+    "linhas_populacao":89121,
+    "populacao_total_serie":132333321
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"20 a 24",
+    "ordem_faixa":6,
+    "linhas_populacao":89121,
+    "populacao_total_serie":133627058
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"25 a 29",
+    "ordem_faixa":7,
+    "linhas_populacao":89121,
+    "populacao_total_serie":133057251
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"30 a 34",
+    "ordem_faixa":8,
+    "linhas_populacao":89121,
+    "populacao_total_serie":130933536
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"35 a 39",
+    "ordem_faixa":9,
+    "linhas_populacao":89121,
+    "populacao_total_serie":124795858
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"40 a 44",
+    "ordem_faixa":10,
+    "linhas_populacao":89121,
+    "populacao_total_serie":114482393
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"45 a 49",
+    "ordem_faixa":11,
+    "linhas_populacao":89121,
+    "populacao_total_serie":102525289
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"50 a 54",
+    "ordem_faixa":12,
+    "linhas_populacao":89121,
+    "populacao_total_serie":91220880
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"55 a 59",
+    "ordem_faixa":13,
+    "linhas_populacao":89121,
+    "populacao_total_serie":78898263
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"60 a 64",
+    "ordem_faixa":14,
+    "linhas_populacao":89121,
+    "populacao_total_serie":64309367
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"65 a 69",
+    "ordem_faixa":15,
+    "linhas_populacao":89121,
+    "populacao_total_serie":48919212
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"70 a 74",
+    "ordem_faixa":16,
+    "linhas_populacao":89121,
+    "populacao_total_serie":35103238
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"75 a 79",
+    "ordem_faixa":17,
+    "linhas_populacao":89121,
+    "populacao_total_serie":23439431
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"80 e mais",
+    "ordem_faixa":18,
+    "linhas_populacao":89121,
+    "populacao_total_serie":23967074
+  },
+  {
+    "sexo":"M",
+    "faixa_etaria":"Ignorado",
+    "ordem_faixa":19,
+    "linhas_populacao":0,
+    "populacao_total_serie":0
+  }
+]

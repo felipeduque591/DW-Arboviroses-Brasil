@@ -1,0 +1,30 @@
+[
+  {
+    "ano":2010,
+    "casos_dw":1021341,
+    "casos_sinan_ftp":1004314,
+    "dif_abs":17027,
+    "dif_pct":1.7
+  },
+  {
+    "ano":2011,
+    "casos_dw":746846,
+    "casos_sinan_ftp":739375,
+    "dif_abs":7471,
+    "dif_pct":1.01
+  },
+  {
+    "ano":2012,
+    "casos_dw":600787,
+    "casos_sinan_ftp":580621,
+    "dif_abs":20166,
+    "dif_pct":3.47
+  },
+  {
+    "ano":2013,
+    "casos_dw":1465903,
+    "casos_sinan_ftp":1455118,
+    "dif_abs":10785,
+    "dif_pct":0.74
+  }
+]

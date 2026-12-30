@@ -229,7 +229,7 @@ Condição gestacional e trimestre, restrita às combinações válidas.
 
 > As variáveis derivam de estatísticas zonais municipais do ERA5-Land (média espacial dentro do polígono municipal), distribuídas pelo projeto `brclim`. É uma reanálise climática, não medição de estações municipais. Oito municípios não têm série climática completa no recorte.
 
-### `f_populacao` — 2.851.872 linhas
+### `f_populacao` — 3.208.356 linhas
 
 **Grão:** ano × município × perfil (sexo × faixa etária).
 **Período:** 2010–2025 · **Municípios:** 5.571.
@@ -295,7 +295,7 @@ Seis *materialized views* pré-agregadas e indexadas, atualizadas por `CALL refr
 | Mart | Grão | Linhas | Uso principal |
 | :--- | :--- | ---: | :--- |
 | `dm_panorama_anual_municipio` | Ano × município × doença | 267.363 | Panorama anual: casos, óbitos, incidência e indicadores municipais |
-| `dm_perfil_demografico_anual` | Ano × município × doença × perfil | 8.555.616 | Pirâmides etárias e incidência por idade/sexo |
+| `dm_perfil_demografico_anual` | Ano × município × doença × perfil | 9.625.068 | Pirâmides etárias e incidência por idade/sexo |
 | `dm_equidade_raca_gestacao` | Ano × doença × raça/cor × gestação (agregado) | 68.220 | Equidade: distribuição por raça/cor e gestação |
 | `dm_semanal_clima_arbovirose` | Semana × município × doença | 13.935.315 | Série semanal com clima, incluindo semanas de zero casos |
 | `dm_fluxo_hospitalar_mensal` | Mês × residência × ocorrência | 227.149 | Fluxo hospitalar residência–ocorrência |

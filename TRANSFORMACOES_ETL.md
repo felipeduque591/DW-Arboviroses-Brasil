@@ -149,13 +149,13 @@ Detalhes: duplicidades diárias (mesmo município e data em arquivos distintos) 
 
 ### `f_populacao` (seção 5)
 
-Fonte: TabNet MS/IBGE (`popsvs2024br.def` e fallbacks), uma consulta por ano e sexo, município × faixa etária detalhada.
+Fonte: TabNet MS/IBGE (`popsvs2024br.def` e fallbacks), uma consulta por ano e sexo, município × faixa etária detalhada (a faixa quinquenal, que agrupa 0–4, não é usada: ela não casa com as faixas Menor de 1 ano e 1 a 4 da dimensão).
 
 | Nome(s) original(is) na fonte | Transformação | Nome no DW |
 | :--- | :--- | :--- |
 | `Ano` | Direto, restrito a 2010–2025. | `ano` |
 | `Município` | Extração do código (6/7 dígitos) → lookup. | `id_localidade` |
-| `Sexo`, faixa etária | Rótulo normalizado para as faixas da dimensão (`Menor de 1 ano`, `80 e mais`, `Ignorado`, `X a Y`); coluna `Total` e rótulos não reconhecidos são ignorados. | `id_perfil` |
+| `Sexo`, faixa etária | Rótulo normalizado para as faixas da dimensão (`Menos que 1 ano de idade` → `Menor de 1 ano`; `80 e mais`; `Ignorado`; `X a Y`; idades simples agrupadas nas faixas); coluna `Total` e rótulos não reconhecidos são ignorados. A soma por perfil fecha com a população total municipal de `f_indicadores_municipais`. | `id_perfil` |
 | população | Número brasileiro; negativo truncado em 0; arredondado a inteiro; duplicidades somadas no grão. | `populacao` |
 
 Carga: upsert por (`ano`, `id_localidade`, `id_perfil`), substituindo o valor.

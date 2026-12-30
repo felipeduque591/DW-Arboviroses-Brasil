@@ -1,0 +1,92 @@
+[
+  {
+    "faixa_etaria":"Menor de 1 ano",
+    "ordem_faixa":1,
+    "populacao_2025":2431971
+  },
+  {
+    "faixa_etaria":"1 a 4",
+    "ordem_faixa":2,
+    "populacao_2025":10242443
+  },
+  {
+    "faixa_etaria":"5 a 9",
+    "ordem_faixa":3,
+    "populacao_2025":14303619
+  },
+  {
+    "faixa_etaria":"10 a 14",
+    "ordem_faixa":4,
+    "populacao_2025":14606009
+  },
+  {
+    "faixa_etaria":"15 a 19",
+    "ordem_faixa":5,
+    "populacao_2025":14763017
+  },
+  {
+    "faixa_etaria":"20 a 24",
+    "ordem_faixa":6,
+    "populacao_2025":15601880
+  },
+  {
+    "faixa_etaria":"25 a 29",
+    "ordem_faixa":7,
+    "populacao_2025":16357368
+  },
+  {
+    "faixa_etaria":"30 a 34",
+    "ordem_faixa":8,
+    "populacao_2025":16185730
+  },
+  {
+    "faixa_etaria":"35 a 39",
+    "ordem_faixa":9,
+    "populacao_2025":16352361
+  },
+  {
+    "faixa_etaria":"40 a 44",
+    "ordem_faixa":10,
+    "populacao_2025":16657718
+  },
+  {
+    "faixa_etaria":"45 a 49",
+    "ordem_faixa":11,
+    "populacao_2025":15296989
+  },
+  {
+    "faixa_etaria":"50 a 54",
+    "ordem_faixa":12,
+    "populacao_2025":13215774
+  },
+  {
+    "faixa_etaria":"55 a 59",
+    "ordem_faixa":13,
+    "populacao_2025":12035260
+  },
+  {
+    "faixa_etaria":"60 a 64",
+    "ordem_faixa":14,
+    "populacao_2025":10704602
+  },
+  {
+    "faixa_etaria":"65 a 69",
+    "ordem_faixa":15,
+    "populacao_2025":8674776
+  },
+  {
+    "faixa_etaria":"70 a 74",
+    "ordem_faixa":16,
+    "populacao_2025":6524625
+  },
+  {
+    "faixa_etaria":"75 a 79",
+    "ordem_faixa":17,
+    "populacao_2025":4510688
+  },
+  {
+    "faixa_etaria":"80 e mais",
+    "ordem_faixa":18,
+    "populacao_2025":4956207
+  }
+]

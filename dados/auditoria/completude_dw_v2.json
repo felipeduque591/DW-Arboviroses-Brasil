@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-27T01:35:05.410977+00:00",
+  "gerado_em_utc": "2026-12-30T19:42:46.804036+00:00",
   "versao": "v2.0.0",
   "janela_esperada": "2010-2025",
   "dimensoes": [
@@ -99,7 +99,7 @@
     },
     {
       "tabela": "f_populacao",
-      "linhas": 2851872,
+      "linhas": 3208356,
       "anos": "2010–2025",
       "anos_dist": 16,
       "esperado_anos": "2010–2025",
@@ -279,7 +279,7 @@
     {
       "mart": "dm_perfil_demografico_anual",
       "populada": true,
-      "linhas": 8555616
+      "linhas": 9625068
     },
     {
       "mart": "dm_equidade_raca_gestacao",
@@ -327,11 +327,5 @@
       "nulo_id_perfil": 0,
       "nulo_id_raca_cor": 0
     }
-  },
-  "notas_metodologicas": [
-    "f_obito_arbovirose (SIM): 2010–2025 via FTP DATASUS (DO{UF}{YYYY}.dbc); 2025 marcado como preliminar.",
-    "f_capacidade_rede: NULLs em qtd_leitos_sus, qtd_leitos_uti, qtd_estabelecimentos e qtd_equipes_aps normalizados para 0 em linhas existentes.",
-    "f_capacidade_rede.qtd_equipes_aps: soma qtEsf + qtEap30 + qtEap20 + qtEsfr + qtEcr + qtEapp20 + qtEapp30.",
-    "f_indicadores_municipais.aps: cobertura percentual (0–100%) do e-Gestor truncada em [0, 100] (NUMERIC(7,2))."
-  ]
+  }
 }

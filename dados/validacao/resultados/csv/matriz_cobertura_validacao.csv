@@ -1,0 +1,13 @@
+camada,tipo_verificacao,referencia_ou_checagem
+d_localidade,externa,"IBGE Localidades: 5.571 municipios, UF/regiao"
+d_tempo,interna,"Calendario epidemiologico: semanas 1-53, continuidade"
+d_perfil/d_raca_cor/d_gestacao/d_doenca,interna,Dominios fechados e combinacoes validas
+f_notificacao_arbovirose,externa,"TabNet 2014-2025, microdados SINAN 2010-2013, InfoDengue, e-SUS ES 2020+"
+f_obito_arbovirose,externa parcial,SIM: totais anuais/UF conferiveis; gestacao sem referencia agregada publica
+f_internacao_arbovirose,externa parcial,SIH: totais anuais/UF conferiveis; raca/cor exige microdado
+f_capacidade_rede,interna + faixa,"CNES/e-Gestor: completude, nao-negatividade, semiaditividade"
+f_clima,interna + faixa,"brclim/ERA5-Land: grade semanal, faixas fisicas plausiveis"
+f_populacao,interna cruzada,Soma por perfil x populacao total dos indicadores
+f_indicadores_municipais,interna + faixa,"Completude por ano e faixas [0,100] nas coberturas"
+f_contexto_censitario,interna,"IDHM [0,1], Gini [0,1], ano censitario unico"
+data marts dm_*,interna cruzada,Totais dos marts x totais dos fatos
