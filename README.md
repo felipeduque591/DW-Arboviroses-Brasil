@@ -1,14 +1,14 @@
 # DW Arboviroses Brasil
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25693044.svg)](https://doi.org/10.5281/zenodo.25693044)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25840046.svg)](https://doi.org/10.5281/zenodo.25840046)
 [![Dados: CC BY 4.0](https://img.shields.io/badge/Dados-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Código: MIT](https://img.shields.io/badge/C%C3%B3digo-MIT-blue.svg)](LICENSE)
 [![Tableau: Observatório das Arboviroses](https://img.shields.io/badge/Tableau-Observat%C3%B3rio%20das%20Arboviroses-E97627.svg)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima)
 
-> **Versão:** 2.0.0
+> **Versão:** 2.0.1
 > **Escopo:** dengue, chikungunya e zika · 5.571 municípios · 2010–2025
 > **Modelo:** constelação de fatos em PostgreSQL — 6 dimensões conformadas, 8 tabelas fato, 6 *data marts* materializados
-> **DOI da v2.0.0:** https://doi.org/10.5281/zenodo.25693044
+> **DOI da v2.0.1:** https://doi.org/10.5281/zenodo.25840046
 > **DOI conceitual:** https://doi.org/10.5281/zenodo.24680131 (todas as versões)
 > **Painel interativo:** [Observatório das Arboviroses no Brasil (2010–2025)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima) no Tableau Public
 >
@@ -16,7 +16,7 @@
 
 Pipeline **ETL ponta a ponta, modular e idempotente** que integra notificações (SINAN), mortalidade (SIM), internações e fluxo hospitalar (SIH/SUS), capacidade assistencial (CNES + e-Gestor APS), clima semanal (ERA5-Land via `brclim`), demografia por idade e sexo (IBGE/DATASUS), indicadores municipais anuais e contexto censitário, em um Data Warehouse multidimensional pronto para consultas analíticas (OLAP), painéis e aprendizado de máquina.
 
-A documentação está dividida em três arquivos na raiz: este README (visão geral e reprodução), o [Dicionário de Dados](DICIONARIO_DE_DADOS.md) (tabelas, atributos, unidades e interpretação) e as [Transformações do ETL](TRANSFORMACOES_ETL.md) (linhagem atributo por atributo: nome original na fonte → transformação → nome no DW).
+A documentação principal está dividida em quatro arquivos na raiz: este README (visão geral e reprodução), o [Dicionário de Dados](DICIONARIO_DE_DADOS.md) (tabelas, atributos, unidades e interpretação), as [Transformações do ETL](TRANSFORMACOES_ETL.md) (linhagem atributo por atributo: nome original na fonte → transformação → nome no DW) e o [Catálogo de KPIs](CATALOGO_KPIS.md) (17 indicadores calculados, com fórmula, numerador, denominador, fonte, unidade e cuidados de interpretação). O arquivo [`CITATION.cff`](CITATION.cff) traz os metadados de citação do repositório e do dataset.
 
 A definição completa de tabelas, atributos, unidades, grãos e regras de interpretação está no [Dicionário de Dados](DICIONARIO_DE_DADOS.md).
 
@@ -79,7 +79,7 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 ## 2. Tecnologias utilizadas
 
 - **Banco de dados:** PostgreSQL — DDL em `sql/schema.sql`, índices OLAP, *materialized views* e carga em lote via `COPY` e `ON CONFLICT DO UPDATE`.
-- **Linguagem e ETL:** Python 3.13 e Jupyter Notebook (`etl_dw_arboviroses.ipynb`), em 11 seções modulares com auditoria final.
+- **Linguagem e ETL:** Python 3.13 e Jupyter Notebook ([`notebooks/etl_dw_arboviroses.ipynb`](notebooks/etl_dw_arboviroses.ipynb)), em 11 seções modulares com auditoria final.
 - **Processamento:** `pandas`, `numpy`, `duckdb` (agregação climática semanal sobre Parquet) e `pyreaddbc`/`dbfread` (arquivos DBC do DATASUS).
 - **Integração e coleta:** `SQLAlchemy`, `psycopg2-binary`, `python-dotenv`, `requests` e `beautifulsoup4` — APIs REST/OData, automação de formulários TabNet, FTP do DATASUS e downloads resumíveis.
 - **Visualização:** Tableau Public — [Observatório das Arboviroses no Brasil (2010–2025)](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima) (v2), alimentado por views agregadas em `sql/tableau_views.sql` exportadas por `scripts/exportar_tableau.py`; o painel da v1, Observatório da Dengue, permanece publicado como retrato daquela versão.
@@ -90,6 +90,11 @@ Pré-agregações indexadas para consumo analítico, atualizadas com `CALL refre
 
 ```text
 DW-Arboviroses-Brasil/
+├── notebooks/
+│   ├── etl_dw_arboviroses.ipynb    # Pipeline ETL completo e auditado
+│   ├── reuso_duckdb.ipynb          # Reuso rápido em DuckDB a partir do Zenodo
+│   ├── recriar_dw_zenodo.ipynb     # Reconstrução do DW em PostgreSQL a partir do Zenodo
+│   └── validacao_externa.ipynb     # Reconciliação com fontes externas
 ├── sql/
 │   ├── schema.sql                  # DDL v2: dimensões, fatos, índices e data marts
 │   └── tableau_views.sql           # Views agregadas de apresentação do painel (opcional)
@@ -97,20 +102,23 @@ DW-Arboviroses-Brasil/
 │   ├── exportar_zenodo_v2.py       # Gera o pacote de depósito do Zenodo
 │   ├── validar_pacote_zenodo.py    # Audita integridade do pacote gerado
 │   └── exportar_tableau.py         # Exporta as views do painel em CSV (exports/tableau_v2/)
+├── dados/
+│   ├── auditoria/                  # Relatórios agregados de completude da carga
+│   └── validacao/resultados/       # Resultados agregados da validação externa (CSV e JSON)
 ├── docs/
 │   └── preview_observatorio.png    # Prévia do painel Observatório das Arboviroses (v2)
-├── dados/auditoria/                # Relatórios agregados de completude da carga v2
+├── CATALOGO_KPIS.md                # KPIs calculados: fórmulas e interpretação
+├── CITATION.cff                    # Metadados de citação do código e do dataset
 ├── DICIONARIO_DE_DADOS.md          # Tabelas, atributos, unidades e interpretação
 ├── TRANSFORMACOES_ETL.md           # Linhagem atributo por atributo do pipeline
-├── etl_dw_arboviroses.ipynb        # Pipeline ETL completo e auditado
 ├── requirements.txt                # Dependências Python com versões fixadas
 ├── .env.example                    # Modelo de configuração da conexão
-├── .gitignore                      # Bloqueia .env e dados brutos pesados
+├── .gitignore                      # Bloqueia .env, exports e dados brutos pesados
 ├── LICENSE                         # Licença MIT do código
 └── README.md                       # Este arquivo
 ```
 
-Os arquivos brutos e intermediários em `dados/` não são versionados no Git pelo volume; a única exceção são os relatórios agregados de completude em `dados/auditoria/`. Os dados consolidados são publicados no [Zenodo](https://doi.org/10.5281/zenodo.24680131).
+Os arquivos brutos e intermediários em `dados/` não são versionados no Git pelo volume. As exceções são os relatórios agregados de completude em `dados/auditoria/` e os resultados agregados da validação externa em `dados/validacao/resultados/`; as fontes baixadas para a validação ficam fora do repositório. Os dados consolidados são publicados no [Zenodo](https://doi.org/10.5281/zenodo.24680131).
 
 ---
 
@@ -120,7 +128,7 @@ Os arquivos brutos e intermediários em `dados/` não são versionados no Git pe
 
 - Python 3.13;
 - PostgreSQL instalado e em execução;
-- arquivos manuais indicados no passo 6 (SINAN, SNIS/SINISA e SIOPS não têm download automatizado estável).
+- arquivos manuais indicados no passo 5 (SINAN, SNIS/SINISA e SIOPS não têm download automatizado estável).
 
 ### Passo a passo
 
@@ -169,7 +177,7 @@ Os arquivos brutos e intermediários em `dados/` não são versionados no Git pe
 
    Todo o restante é automático: IBGE (localidades e SIDRA), regiões de saúde do SUS, ERA5-Land/`brclim` (Zenodo), TabNet/DATASUS (população, CNES, SIM infantil, SINASC, UBS, ACS), FTP do DATASUS (SIM, SIH e leitos UTI do CNES), API do e-Gestor AB/APS e Ipeadata (Atlas 2010).
 
-6. **Execute o pipeline:** abra `etl_dw_arboviroses.ipynb` e execute as células em ordem, da **Seção 0** (configuração) à **Seção 11** (data marts e auditoria). A Seção 1 aplica `sql/schema.sql`; a célula final imprime a auditoria de completude e integridade e salva os relatórios em `dados/auditoria/`.
+6. **Execute o pipeline:** abra [`notebooks/etl_dw_arboviroses.ipynb`](notebooks/etl_dw_arboviroses.ipynb) e execute as células em ordem, da **Seção 0** (configuração) à **Seção 11** (data marts e auditoria). A Seção 1 aplica `sql/schema.sql`; a célula final imprime a auditoria de completude e integridade e salva os relatórios em `dados/auditoria/`.
 
 > A carga completa é longa — o download e a conversão dos arquivos do SIH, em particular, levam horas na primeira execução. O pipeline é idempotente e pula arquivos já baixados/convertidos, então execuções seguintes são incrementais.
 
@@ -177,7 +185,13 @@ Os arquivos brutos e intermediários em `dados/` não são versionados no Git pe
 
 ### Reuso rápido, sem rodar o ETL
 
-Para consultar os dados publicados sem instalar PostgreSQL nem executar o pipeline completo, o repositório traz notebooks de reuso em `notebooks/`: um baixa o pacote do Zenodo (reaproveitando arquivos já presentes), monta um banco DuckDB local com as 14 tabelas do núcleo, valida as contagens contra a auditoria do pacote e deixa a conexão pronta para consultas SQL que retornam DataFrames pandas — poucos minutos incluindo o download. Outro reconstrói o DW completo em PostgreSQL a partir do pacote publicado. A validação externa (reconciliação com InfoDengue, microdados SINAN reprocessados e e-SUS VS do Espírito Santo) também é um notebook em `notebooks/`, com resultados em `dados/validacao/resultados/`.
+Para consultar os dados publicados sem executar o pipeline completo, o repositório traz três notebooks em `notebooks/`:
+
+- [`notebooks/reuso_duckdb.ipynb`](notebooks/reuso_duckdb.ipynb) — baixa do Zenodo apenas os arquivos que ainda não estiverem em `exports/` (reaproveitando os já presentes e conferindo os checksums), monta um banco DuckDB local com as 14 tabelas do núcleo, valida as contagens contra a auditoria baixada no próprio notebook e deixa a conexão pronta para consultas SQL que retornam DataFrames pandas. Não exige PostgreSQL e leva poucos minutos, incluindo o download.
+- [`notebooks/recriar_dw_zenodo.ipynb`](notebooks/recriar_dw_zenodo.ipynb) — reconstrói o DW completo em PostgreSQL a partir do pacote publicado no Zenodo, atualiza os data marts e valida as contagens contra a auditoria do pacote.
+- [`notebooks/validacao_externa.ipynb`](notebooks/validacao_externa.ipynb) — reconcilia o DW com InfoDengue, microdados SINAN reprocessados, SIM, SIH e e-SUS VS do Espírito Santo. Os resultados agregados versionados estão em [`dados/validacao/resultados/`](dados/validacao/resultados/).
+
+As fórmulas dos indicadores usados no painel e nas consultas analíticas estão no [Catálogo de KPIs](CATALOGO_KPIS.md).
 
 ---
 
@@ -258,6 +272,7 @@ Referência climática: Saldanha, R. et al. (2024). *Zonal statistics datasets o
 
 Os dados consolidados são arquivados no **Zenodo** como novas versões do mesmo registro, preservando o acesso e a citação das versões anteriores:
 
+- **v2.0.1:** https://doi.org/10.5281/zenodo.25840046
 - **v2.0.0:** https://doi.org/10.5281/zenodo.25693044
 - **DOI conceitual (sempre a versão mais recente):** https://doi.org/10.5281/zenodo.24680131
 - **v1.0.1 (somente dengue):** https://doi.org/10.5281/zenodo.25534859
@@ -279,11 +294,11 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
   title     = {DW Arboviroses Brasil: Data Warehouse Multidimensional de Dengue,
                Chikungunya e Zika, Mortalidade, Internações, Capacidade
                Assistencial, Clima e Indicadores Municipais (2010--2025)},
-  version   = {2.0.0},
+  version   = {2.0.1},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25693044},
-  url       = {https://doi.org/10.5281/zenodo.25693044}
+  doi       = {10.5281/zenodo.25840046},
+  url       = {https://doi.org/10.5281/zenodo.25840046}
 }
 ```
 
@@ -291,9 +306,9 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
 
 ## 8. Histórico de versões
 
-### Correção pós-v2.0.0 — população menor de 5 anos (a publicar como v2.0.1)
+### v2.0.1 — dezembro de 2026
 
-- A `f_populacao` da v2.0.0 não continha as faixas Menor de 1 ano e 1 a 4: a consulta TabNet usava a faixa etária quinquenal (0–4 agrupado), que não casava com a dimensão e era descartada — cerca de 6% da população fora dos denominadores por perfil. Corrigido usando a faixa etária detalhada da mesma fonte, sem mudança de modelo: `f_populacao` passa a 3.208.356 linhas e a soma por perfil fecha com a população total municipal. Pacote regenerado e auditado localmente; depósito como v2.0.1 pendente.
+- A `f_populacao` da v2.0.0 não continha as faixas Menor de 1 ano e 1 a 4: a consulta TabNet usava a faixa etária quinquenal (0–4 agrupado), que não casava com a dimensão e era descartada — cerca de 6% da população fora dos denominadores por perfil. Corrigido usando a faixa etária detalhada da mesma fonte, sem mudança de modelo: `f_populacao` passa a 3.208.356 linhas e a soma por perfil fecha com a população total municipal. Pacote regenerado, auditado e depositado no Zenodo (DOI 10.5281/zenodo.25840046).
 
 ### v2.0.0 — dezembro de 2026
 
@@ -304,7 +319,7 @@ As licenças não alteram os termos das bases originais dos respectivos órgãos
 - Unidades revistas: coberturas em percentual, ACS/UBS por mil habitantes, APS na métrica oficial do e-Gestor.
 - Seis data marts materializados e auditoria de completude/integridade embutida no ETL.
 - Notebook reorganizado em seções modulares, com fontes automáticas/manuais declaradas e dependências fixadas.
-- Pacote publicado no Zenodo (DOI 10.5281/zenodo.25693044): Parquets do núcleo, DuckDB pronto para consulta, documentação, manifesto e checksums.
+- Pacote publicado no Zenodo (DOI 10.5281/zenodo.25840046): Parquets do núcleo, DuckDB pronto para consulta, documentação, manifesto e checksums.
 - Painel público da v2: [Observatório das Arboviroses no Brasil (2010–2025) no Tableau Public](https://public.tableau.com/app/profile/felipe.duque2260/viz/ObservatriodasArbovirosesnoBrasil20102025/Clima), sobre oito views agregadas de apresentação (`sql/tableau_views.sql`).
 
 ### v1.0.1 — dezembro de 2026
